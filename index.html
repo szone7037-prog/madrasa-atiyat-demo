@@ -1021,7 +1021,7 @@ function demoSeedData() {
       { areaId: 'AREA-04', name: 'کانپور روڈ', order: 4 }
     ],
     users: [
-      { userId: 'USR-01', name: 'مولانا احمد رضا', mobile: '9800000001', role: 'Admin', active: 'Yes' },
+      { userId: 'USR-01', name: 'عبدالمومن', mobile: '9800000001', role: 'Admin', active: 'Yes' },
       { userId: 'USR-02', name: 'حافظ سلمان قاسمی', mobile: '9800000002', role: 'Safir', active: 'Yes' },
       { userId: 'USR-03', name: 'قاری عمران ندوی', mobile: '9800000003', role: 'Safir', active: 'Yes' }
     ],
@@ -1048,7 +1048,7 @@ function demoSeedData() {
         area: 'لکھنؤ شہر', donorName: 'ڈاکٹر خالد محمود صاحب', address: 'گومتی نگر', phone: '9811223344',
         totalAmount: 15000, paidAmount: 15000, balanceDue: 0, paymentMode: 'بینک ٹرانسفر',
         paymentHistory: [{ date: d1, amount: 15000, mode: 'بینک ٹرانسفر' }],
-        collectorId: 'USR-01', collectorName: 'مولانا احمد رضا', notes: 'تعمیراتی فنڈ', status: 'Active'
+        collectorId: 'USR-01', collectorName: 'عبدالمومن', notes: 'تعمیراتی فنڈ', status: 'Active'
       },
       {
         entryId: 'ENT-104', receiptNo: 'R-0104', date: d2, academicYear: '1447-48ھ مطابق 2025-26ء',
@@ -1083,14 +1083,14 @@ function demoSeedData() {
         area: 'کانپور روڈ', donorName: 'جناب زبیر عالم صاحب', address: 'کرشنا نگر', phone: '9866778899',
         totalAmount: 4000, paidAmount: 2000, balanceDue: 2000, paymentMode: 'UPI / آن لائن',
         paymentHistory: [{ date: d15, amount: 2000, mode: 'UPI / آن لائن' }],
-        collectorId: 'USR-01', collectorName: 'مولانا احمد رضا', notes: 'پہلی قسط', status: 'Active'
+        collectorId: 'USR-01', collectorName: 'عبدالمومن', notes: 'پہلی قسط', status: 'Active'
       },
       {
         entryId: 'ENT-109', receiptNo: 'R-0109', date: d35, academicYear: '1447-48ھ مطابق 2025-26ء',
         area: 'لکھنؤ شہر', donorName: 'حاجی فخرالدین صاحب', address: 'چوک بازار', phone: '9877889900',
         totalAmount: 11000, paidAmount: 11000, balanceDue: 0, paymentMode: 'بینک ٹرانسفر',
         paymentHistory: [{ date: d35, amount: 11000, mode: 'بینک ٹرانسفر' }],
-        collectorId: 'USR-01', collectorName: 'مولانا احمد رضا', notes: 'مدرسہ فنڈ', status: 'Active'
+        collectorId: 'USR-01', collectorName: 'عبدالمومن', notes: 'مدرسہ فنڈ', status: 'Active'
       },
       {
         entryId: 'ENT-110', receiptNo: 'R-0110', date: d42, academicYear: '1447-48ھ مطابق 2025-26ء',
@@ -1134,7 +1134,7 @@ function demoSaveDB(db) {
 
 function demoCurrentUser(db) {
   if (db.role === 'Safir') return db.users[1]; // حافظ سلمان قاسمی
-  return db.users[0]; // مولانا احمد رضا (Admin)
+  return db.users[0]; // عبدالمومن (Admin)
 }
 
 function updateDemoBarUI(db) {
