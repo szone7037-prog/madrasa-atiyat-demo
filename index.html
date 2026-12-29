@@ -1,0 +1,3157 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>مدرسہ اسلامیہ دارالعلوم — لائیو ڈیمو پورٹل</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap');
+
+  :root {
+    --primary: #14532d;
+    --primary-mid: #166534;
+    --primary-dark: #0c351c;
+    --primary-soft: #ecfdf5;
+    --primary-ring: #86efac;
+    --gold: #b45309;
+    --gold-soft: #fef3c7;
+    --blue: #1d4ed8;
+    --blue-soft: #eff6ff;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --bg: #f1f5f3;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #d7e0dc;
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+    --radius: 16px;
+    --urdu: 'Jameel Noori Nastaleeq', 'Noto Nastaliq Urdu', serif;
+    --num: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--urdu);
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+  .num { font-family: var(--num); direction: ltr; unicode-bidi: isolate; font-weight: 700; }
+  .hidden { display: none !important; }
+  svg.ico { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+  svg.ico-lg { width: 26px; height: 26px; }
+  svg.ico-sm { width: 16px; height: 16px; }
+
+  /* ── App Shell (Mobile First, Desktop Sidebar) ───────────────────── */
+  .app-shell { display: block; min-height: 100vh; }
+  .sidebar { display: none; }
+
+  /* ── Topbar ──────────────────────────────────────────────────────── */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: #fff;
+    padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 2px 10px rgba(12, 53, 28, 0.22);
+  }
+  .tb-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .tb-emblem {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .topbar-title { font-size: 16px; font-weight: 700; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-sub { font-size: 11px; opacity: 0.88; font-family: var(--num); line-height: 1.3; }
+  .topbar-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .btn-icon {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,255,255,0.16); color: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px; padding: 6px 10px;
+    font-family: var(--urdu); font-size: 12px; font-weight: 700;
+    cursor: pointer; line-height: 1.5; transition: background .15s;
+  }
+  .btn-icon:hover { background: rgba(255,255,255,0.28); }
+
+  /* ── Main Content Container ──────────────────────────────────────── */
+  .wrap { max-width: 780px; margin: 0 auto; padding: 14px 12px calc(92px + env(safe-area-inset-bottom, 0px)); }
+
+  /* ── Section Header / Back Bar ───────────────────────────────────── */
+  .sec-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px; gap: 10px;
+  }
+  .sec-title { margin: 0; font-size: 18px; font-weight: 700; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+  .back-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fff; color: var(--primary); border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 5px 12px; font-family: var(--urdu);
+    font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .back-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+  /* ── Cards & Buttons ─────────────────────────────────────────────── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    border: none; border-radius: 12px; padding: 10px 16px;
+    font-family: var(--urdu); font-size: 14px; font-weight: 700;
+    cursor: pointer; line-height: 1.6; min-height: 44px;
+    transition: opacity .15s, transform .1s, box-shadow .15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(20,83,45,0.22); }
+  .btn-primary:hover { background: var(--primary-mid); }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-soft); }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-wa { background: #15803d; color: #fff; }
+  .btn-wa-soft { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 9px; min-height: 36px; }
+  .btn-block { width: 100%; }
+
+  /* ── Form Controls (16px floor to stop mobile auto-zoom) ─────────── */
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 9px 12px; border: 1.5px solid var(--border);
+    border-radius: 12px; font-family: var(--urdu); font-size: 16px;
+    background: #fff; color: var(--text); line-height: 1.7;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field input.num-input { font-family: var(--num); direction: ltr; text-align: left; font-size: 16px; font-weight: 600; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.12);
+  }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .area-action-box {
+    margin-top: 10px;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-right: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .area-action-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+  }
+  .area-action-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .area-lock-note {
+    margin-top: 8px; font-size: 12px; color: #92400e;
+    background: #fffbeb; border: 1px solid #fde68a;
+    border-radius: 8px; padding: 6px 10px; line-height: 1.6;
+  }
+  .hp-preview-bar {
+    background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d;
+    border-radius: 10px; padding: 8px 12px; font-size: 13px;
+    margin: 10px 0 12px; display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 6px;
+  }
+  .toast.t-ok { background: #14532d !important; color: #fff !important; }
+  .toast.t-err { background: #991b1b !important; color: #fff !important; }
+  @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+
+  /* ── Quick Amount Chips ──────────────────────────────────────────── */
+  .amt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 12px; }
+  .amt-chip {
+    background: var(--primary-soft); color: var(--primary-dark);
+    border: 1px solid #bbf7d0; border-radius: 99px;
+    padding: 4px 12px; font-family: var(--num); font-size: 12.5px; font-weight: 700;
+    cursor: pointer; transition: background .15s, color .15s;
+  }
+  .amt-chip:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* ── Welcome Cover Screen (Default Home — Zero Financial Totals!) ── */
+  .welcome-card {
+    text-align: center;
+    background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 55%, #f8fafc 100%);
+    border: 1.5px solid #bbf7d0;
+    border-top: 4px solid var(--primary);
+    padding: 24px 18px 20px;
+  }
+  .welcome-logo {
+    width: 90px; height: 90px; margin: 0 auto 10px;
+    border-radius: 50%; border: 2.5px solid var(--primary);
+    background: #fff; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; box-shadow: 0 4px 14px rgba(20,83,45,0.14);
+  }
+  .welcome-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .welcome-kicker {
+    display: inline-block; font-size: 11.5px; font-weight: 700;
+    color: var(--gold); background: var(--gold-soft);
+    padding: 1px 12px; border-radius: 99px; margin-bottom: 4px;
+  }
+  .welcome-name { font-size: 24px; font-weight: 700; color: var(--primary-dark); margin: 2px 0; line-height: 1.55; }
+  .welcome-addr { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .welcome-msg {
+    font-size: 14px; color: #1e293b; background: #fff;
+    border: 1px dashed var(--primary-ring); border-radius: 12px;
+    padding: 11px 15px; margin: 10px auto 0; max-width: 600px; line-height: 2;
+  }
+
+  .home-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; margin-top: 14px; }
+  .home-tile {
+    position: relative;
+    background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 16px 12px; text-align: center; cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    transition: border-color .15s, box-shadow .15s, transform .1s;
+  }
+  .home-tile:hover { border-color: var(--primary); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  .tile-ic {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ic-green { background: var(--primary-soft); color: var(--primary); }
+  .ic-gold { background: var(--gold-soft); color: var(--gold); }
+  .ic-blue { background: var(--blue-soft); color: var(--blue); }
+  .ic-purple { background: var(--purple-soft); color: var(--purple); }
+  .ic-slate { background: #f1f5f9; color: #334155; }
+  .home-tile .tt { font-size: 14.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
+  .home-tile .ts { font-size: 11.5px; color: var(--muted); line-height: 1.3; margin-top: -4px; }
+  .home-tile.primary-tile {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-mid) 100%);
+    border-color: var(--primary-dark);
+  }
+  .home-tile.primary-tile .tile-ic { background: rgba(255,255,255,0.18); color: #fff; }
+  .home-tile.primary-tile .tt { color: #fff; }
+  .home-tile.primary-tile .ts { color: rgba(255,255,255,0.85); }
+
+  .cnt-badge {
+    position: absolute; top: 9px; left: 9px;
+    background: var(--danger); color: #fff;
+    font-family: var(--num); font-size: 11px; font-weight: 700;
+    min-width: 22px; height: 22px; padding: 0 6px;
+    border-radius: 99px; display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 5px rgba(185,28,28,0.35);
+  }
+
+  /* ── Offline Banner ──────────────────────────────────────────────── */
+  .offline-banner {
+    background: var(--gold-soft); border: 1.5px solid var(--gold);
+    color: #78350f; border-radius: 12px; padding: 10px 14px;
+    margin-bottom: 12px; display: flex; align-items: center;
+    justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+
+  /* ── Badges & Filter Pills ───────────────────────────────────────── */
+  .badge {
+    display: inline-block; padding: 2px 10px; border-radius: 99px;
+    font-size: 11.5px; font-weight: 700; line-height: 1.6;
+  }
+  .b-paid { background: #dcfce7; color: #166534; }
+  .b-partial { background: #fef3c7; color: #92400e; }
+  .b-pending { background: #fee2e2; color: #991b1b; }
+  .b-del { background: #e2e8f0; color: #334155; }
+  .pill-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 6px 0 10px; }
+  .pill {
+    border: 1px solid var(--border); background: #fff; border-radius: 99px;
+    padding: 5px 13px; font-family: var(--urdu); font-size: 12.5px; font-weight: 700;
+    cursor: pointer; color: var(--text); transition: all .15s;
+  }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* ── Entries Grid & Cards ────────────────────────────────────────── */
+  .entries-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .entry-item {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 13px 14px; box-shadow: var(--shadow-sm);
+    border-right: 4px solid var(--primary);
+  }
+  .entry-item.is-partial { border-right-color: var(--gold); }
+  .entry-item.is-pending { border-right-color: var(--danger); }
+  .entry-item.is-del { border-right-color: #94a3b8; opacity: 0.85; }
+  .entry-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .entry-name { font-size: 16.5px; font-weight: 700; color: var(--text); line-height: 1.5; }
+  .entry-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.55; }
+  .entry-amts {
+    display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0;
+    padding: 7px 11px; background: #f8fafc; border: 1px solid #e2e8f0;
+    border-radius: 10px; font-size: 13px;
+  }
+  .entry-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+
+  /* ── KPI Grid (Dashboard) ────────────────────────────────────────── */
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  .kpi {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 12px; text-align: center; box-shadow: var(--shadow-sm);
+    border-top: 3px solid var(--primary);
+  }
+  .kpi-lbl { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .kpi-val { font-size: 21px; font-family: var(--num); font-weight: 800; color: var(--primary); margin-top: 3px; }
+  .kpi.warn { border-top-color: var(--danger); }
+  .kpi.warn .kpi-val { color: var(--danger); }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.blue .kpi-val { color: var(--blue); }
+
+  /* ── Simple Data Tables ──────────────────────────────────────────── */
+  table.data-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.data-tbl th, table.data-tbl td {
+    border: 1px solid var(--border); padding: 8px 10px; text-align: center;
+  }
+  table.data-tbl th { background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; }
+
+  /* ── Mobile Bottom Navigation ────────────────────────────────────── */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: rgba(255,255,255,0.97);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around; align-items: stretch;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 14px rgba(15,23,42,0.06);
+  }
+  .bnav-btn {
+    position: relative; flex: 1;
+    background: none; border: none; color: var(--muted);
+    font-family: var(--urdu); font-size: 11px; font-weight: 700;
+    cursor: pointer; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 2px;
+    padding: 4px 2px; min-height: 50px; border-radius: 10px;
+  }
+  .bnav-btn.active { color: var(--primary); background: var(--primary-soft); }
+  .bnav-dot {
+    position: absolute; top: 3px; left: 18%;
+    background: var(--danger); color: #fff; font-family: var(--num);
+    font-size: 9.5px; font-weight: 700; min-width: 17px; height: 17px;
+    padding: 0 4px; border-radius: 99px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  /* ── Desktop / Tablet Responsive Layout (>= 900px) ───────────────── */
+  @media (min-width: 900px) {
+    .app-shell.authed { display: flex; align-items: flex-start; }
+    .sidebar {
+      display: flex; flex-direction: column; gap: 6px;
+      position: sticky; top: 0; height: 100vh; width: 245px; flex-shrink: 0;
+      background: #fff; border-left: 1px solid var(--border);
+      padding: 18px 12px; overflow-y: auto;
+    }
+    .sidebar.hidden { display: none !important; }
+    .sb-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 8px 14px; border-bottom: 1px solid var(--border); margin-bottom: 8px;
+    }
+    .sb-logo {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sb-name { font-size: 14.5px; font-weight: 700; color: var(--primary-dark); line-height: 1.4; }
+    .sb-role { font-size: 11px; color: var(--muted); font-family: var(--num); }
+    .sb-btn {
+      position: relative; width: 100%; display: flex; align-items: center; gap: 10px;
+      background: transparent; border: none; border-radius: 11px;
+      padding: 10px 12px; font-family: var(--urdu); font-size: 14px; font-weight: 700;
+      color: #334155; cursor: pointer; text-align: right; transition: all .15s;
+    }
+    .sb-btn:hover { background: #f1f5f9; color: var(--primary-dark); }
+    .sb-btn.active { background: var(--primary-soft); color: var(--primary); }
+    .sb-badge {
+      margin-right: auto; background: var(--danger); color: #fff;
+      font-family: var(--num); font-size: 11px; font-weight: 700;
+      padding: 1px 7px; border-radius: 99px;
+    }
+    .sb-footer { margin-top: auto; border-top: 1px solid var(--border); padding-top: 10px; display: grid; gap: 6px; }
+    .main-area { flex: 1; min-width: 0; }
+    .wrap { max-width: 1040px; padding: 20px 24px 40px; }
+    .bottom-nav { display: none !important; }
+    .home-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .entries-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .dash-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  }
+
+  /* ── Login Card Polish ───────────────────────────────────────────── */
+  .login-wrap { max-width: 420px; margin: 28px auto; }
+  .login-logo {
+    width: 68px; height: 68px; margin: 0 auto 10px; border-radius: 20px;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-mid));
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 16px rgba(20,83,45,0.28);
+  }
+
+  /* ── Modal & Toast ───────────────────────────────────────────────── */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(15,23,42,0.55); display: flex; align-items: center;
+    justify-content: center; padding: 14px;
+  }
+  .modal {
+    background: #fff; border-radius: 18px; width: 100%; max-width: 500px;
+    max-height: 90vh; overflow-y: auto; padding: 18px; box-shadow: var(--shadow-md);
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px;
+  }
+  .modal-title { font-size: 16.5px; font-weight: 700; color: var(--primary-dark); }
+  .toast {
+    position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+    z-index: 120; background: #0f172a; color: #fff; padding: 10px 20px;
+    border-radius: 99px; font-size: 13.5px; font-weight: 700;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25); max-width: 92vw; text-align: center;
+  }
+
+  /* ── Live Demo Sticky Bar ────────────────────────────────────────── */
+  .demo-bar {
+    background: linear-gradient(90deg, #78350f 0%, #92400e 55%, #b45309 100%);
+    color: #fffbeb;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px;
+    border-bottom: 2px solid #f59e0b;
+  }
+  .demo-bar-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .demo-pill {
+    background: #fef3c7; color: #78350f;
+    font-weight: 700; padding: 1px 10px; border-radius: 99px;
+    font-size: 11.5px; line-height: 1.6;
+  }
+  .demo-bar-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .dbtn {
+    border: 1px solid rgba(255,255,255,0.38);
+    background: rgba(255,255,255,0.14);
+    color: #fff; border-radius: 8px;
+    padding: 4px 10px; font-family: var(--urdu);
+    font-size: 12px; font-weight: 700; cursor: pointer;
+    line-height: 1.5; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .dbtn:hover { background: rgba(255,255,255,0.26); }
+  .dbtn-wa { background: #15803d; border-color: #86efac; color: #fff; }
+  .dbtn-wa:hover { background: #166534; }
+  .dbtn-role { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+  .dbtn-role:hover { background: #fde68a; }
+
+</style>
+</head>
+<body>
+<div id="demo-bar" class="demo-bar">
+  <div class="demo-bar-left">
+    <span class="demo-pill">لائیو ڈیمو</span>
+    <span id="demo-mode-txt">10 ڈمی انٹریاں لوڈ ہیں — ہر یوزر کا ڈیٹا الگ رہتا ہے</span>
+  </div>
+  <div class="demo-bar-btns">
+    <button type="button" id="btn-demo-role" class="dbtn dbtn-role" onclick="demoToggleRole()">رول: ایڈمن (سفیر دیکھیں)</button>
+    <button type="button" id="btn-demo-blank" class="dbtn" onclick="demoStartBlank()">خالی شروع کریں (₹0)</button>
+    <button type="button" class="dbtn" onclick="demoResetData()">ڈیمو ڈیٹا واپس لائیں</button>
+    <a class="dbtn dbtn-wa" target="_blank" rel="noopener" href="https://wa.me/918052201059?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%D8%8C%20%D9%85%DB%8C%DA%BA%20%D9%86%DB%92%20%D9%85%D8%AF%D8%B1%D8%B3%DB%81%20%D8%B9%D8%B7%DB%8C%D8%A7%D8%AA%20%D9%BE%D9%88%D8%B1%D9%B9%D9%84%20%DA%A9%D8%A7%20%D9%84%D8%A7%D8%A6%DB%8C%D9%88%20%DA%88%DB%8C%D9%85%D9%88%20%D8%AF%DB%8C%DA%A9%DA%BE%D8%A7%DB%94%20%D8%A7%D9%BE%D9%86%DB%92%20%D9%85%D8%AF%D8%B1%D8%B3%DB%92%20%DA%A9%DB%92%20%D9%84%DB%8C%DB%92%20%D9%85%DA%A9%D9%85%D9%84%20%D8%B3%DB%8C%D9%B9%20%D8%A7%D9%BE%20%DA%A9%DB%8C%20%D8%AA%D9%81%D8%B5%DB%8C%D9%84%20%DA%86%D8%A7%DB%81%DB%8C%DB%92%DB%94">مکمل ورژن (8052201059)</a>
+  </div>
+</div>
+
+
+<div id="toast" class="toast hidden"></div>
+
+<div id="app-shell" class="app-shell">
+
+  <!-- DESKTOP STICKY SIDEBAR -->
+  <aside id="sidebar" class="sidebar hidden">
+    <div class="sb-brand">
+      <div class="sb-logo">
+        <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 3L4 9v12h16V9l-8-6z"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg>
+      </div>
+      <div>
+        <div id="sb-madrasa" class="sb-name">مدرسہ اسلامیہ دارالعلوم (ڈیمو)</div>
+        <div id="sb-user" class="sb-role"></div>
+      </div>
+    </div>
+
+    <button class="sb-btn active" data-tab="home" onclick="openTab('home')">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+      <span>ہوم / تعارف</span>
+    </button>
+    <button class="sb-btn" data-tab="add" onclick="openTab('add')">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      <span>نیا عطیہ درج کریں</span>
+    </button>
+    <button class="sb-btn" data-tab="list" onclick="openTab('list')">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+      <span>فہرستِ عطیات و بقایا</span>
+      <span id="sb-due-badge" class="sb-badge hidden">0</span>
+    </button>
+    <button class="sb-btn" data-tab="dashboard" onclick="openTab('dashboard')">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6" rx="1"/><rect x="11" y="7" width="3" height="10" rx="1"/><rect x="16" y="4" width="3" height="13" rx="1"/></svg>
+      <span>ڈیش بورڈ / حساب</span>
+    </button>
+    <button class="sb-btn admin-only hidden" data-tab="print" onclick="openTab('print')">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>
+      <span>روداد / بکلیٹ پرنٹ</span>
+    </button>
+    <button class="sb-btn admin-only hidden" data-tab="audit" onclick="openTab('audit')">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span>آڈٹ لاگ</span>
+    </button>
+    <button class="sb-btn admin-only hidden" data-tab="admin" onclick="openTab('admin')">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1-2 2-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21h-2.8v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1-2-2 .1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3v-2.8h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1 2-2 .1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3h2.8v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1 2 2-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21v2.8h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+      <span>اساتذہ و سیٹنگز</span>
+    </button>
+
+    <div class="sb-footer">
+      <button class="btn btn-outline btn-sm btn-block" onclick="syncOfflineQueue(true)">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>
+        ڈیٹا سنک کریں
+      </button>
+      <button class="btn btn-danger btn-sm btn-block" onclick="logout()">لاگ آؤٹ</button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main-area">
+
+    <!-- TOP BAR -->
+    <header id="topbar" class="topbar hidden">
+      <div class="tb-brand">
+        <div class="tb-emblem">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 3L4 9v12h16V9l-8-6z"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg>
+        </div>
+        <div style="min-width:0;">
+          <div id="tb-madrasa" class="topbar-title">مدرسہ اسلامیہ دارالعلوم (ڈیمو)</div>
+          <div id="tb-user" class="topbar-sub"></div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="tb-home-btn" class="btn-icon hidden" onclick="openTab('home')">
+          <span>ہوم</span>
+        </button>
+        <button class="btn-icon" onclick="syncOfflineQueue(true)" title="Sync">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3v6h-6"/></svg>
+          <span>سنک</span>
+        </button>
+        <button class="btn-icon" onclick="logout()">لاگ آؤٹ</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <!-- LOADING SCREEN -->
+      <section id="scr-loading" class="card" style="text-align:center; padding:48px 16px;">
+        <div class="login-logo">
+          <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 3L4 9v12h16V9l-8-6z"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg>
+        </div>
+        <div style="font-size:17px; font-weight:700; color:var(--primary-dark);">پورٹل لوڈ ہو رہا ہے...</div>
+      </section>
+
+      <!-- FIRST-TIME ADMIN SETUP -->
+      <section id="scr-setup" class="card hidden" style="max-width:540px; margin:16px auto;">
+        <div class="login-logo">
+          <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 3L4 9v12h16V9l-8-6z"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg>
+        </div>
+        <h2 style="margin:0 0 6px; color:var(--primary-dark); text-align:center;">پہلا ایڈمن (پرنسپل) سیٹ اپ</h2>
+        <p style="font-size:13px; color:var(--muted); text-align:center; margin:0 0 14px;">
+          آپ 1 یا 2 ایڈمن (پرنسپل / ناظم) بنا سکتے ہیں۔ بعد میں اساتذہ کو اندر سے شامل کیا جا سکے گا۔
+        </p>
+        <div class="field"><label>پہلے ایڈمن کا نام *</label><input id="su-n1" placeholder="مثلاً: پرنسپل صاحب"></div>
+        <div class="row-2">
+          <div class="field"><label>موبائل نمبر (10 ہندسے) *</label><input id="su-m1" class="num-input" maxlength="10" inputmode="numeric" placeholder="9876543210"></div>
+          <div class="field"><label>لاگ ان پن (کم از کم 4 ہندسے) *</label><input id="su-p1" class="num-input" type="password" inputmode="numeric" placeholder="1234"></div>
+        </div>
+        <hr style="border:none; border-top:1px dashed var(--border); margin:14px 0;">
+        <p style="font-size:12.5px; color:var(--muted); margin:0 0 8px;">دوسرا ایڈمن (اختیاری — بعد میں بھی جوڑا جا سکتا ہے):</p>
+        <div class="field"><label>دوسرے ایڈمن کا نام</label><input id="su-n2" placeholder="اختیاری"></div>
+        <div class="row-2">
+          <div class="field"><label>موبائل نمبر</label><input id="su-m2" class="num-input" maxlength="10" inputmode="numeric"></div>
+          <div class="field"><label>لاگ ان پن</label><input id="su-p2" class="num-input" type="password" inputmode="numeric"></div>
+        </div>
+        <button id="btn-setup" class="btn btn-primary btn-block" onclick="submitFirstSetup()">سیٹ اپ مکمل کریں</button>
+      </section>
+
+      <!-- LOGIN SCREEN -->
+      <section id="scr-login" class="card login-wrap hidden">
+        <div style="text-align:center; margin-bottom:16px;">
+          <div class="login-logo">
+            <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 3L4 9v12h16V9l-8-6z"/><path d="M9 21v-6a3 3 0 0 1 6 0v6"/></svg>
+          </div>
+          <div id="lg-madrasa" style="font-size:21px; font-weight:700; color:var(--primary-dark);">مدرسہ اسلامیہ دارالعلوم (ڈیمو)</div>
+          <div style="font-size:13px; color:var(--muted);">عطیات و روداد پورٹل — محفوظ لاگ ان</div>
+        </div>
+        <div class="field"><label>موبائل نمبر (10 ہندسے)</label><input id="lg-mob" class="num-input" maxlength="10" inputmode="numeric" placeholder="9876543210"></div>
+        <div class="field"><label>پن / پاس ورڈ</label><input id="lg-pin" class="num-input" type="password" inputmode="numeric" placeholder="****"></div>
+        <button id="btn-login" class="btn btn-primary btn-block" onclick="submitLogin()">لاگ ان کریں</button>
+      </section>
+
+      <!-- OFFLINE QUEUE BANNER -->
+      <div id="offline-banner" class="offline-banner hidden">
+        <div id="offline-banner-txt" style="font-size:13px; font-weight:700;"></div>
+        <button class="btn btn-gold btn-sm" onclick="syncOfflineQueue(true)">ابھی سنک کریں</button>
+      </div>
+
+      <!-- 1. HOME / WELCOME COVER SCREEN (Default after Login — Zero Financial Totals!) -->
+      <section id="scr-home" class="hidden">
+        <div class="card welcome-card">
+          <div id="hm-logo" class="welcome-logo"></div>
+          <div class="welcome-kicker">بسم اللہ الرحمٰن الرحیم</div>
+          <div id="hm-name" class="welcome-name">مدرسہ اسلامیہ دارالعلوم (ڈیمو)</div>
+          <div id="hm-addr" class="welcome-addr"></div>
+          <div id="hm-msg" class="welcome-msg"></div>
+        </div>
+
+        <div class="home-grid">
+          <div class="home-tile primary-tile" onclick="openTab('add')">
+            <span class="tile-ic">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+            </span>
+            <span class="tt">نیا عطیہ درج کریں</span>
+            <span class="ts">رسید + واٹس ایپ کارڈ</span>
+          </div>
+
+          <div class="home-tile" onclick="openTab('list')">
+            <span id="hm-due-badge" class="cnt-badge hidden">0</span>
+            <span class="tile-ic ic-gold">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            </span>
+            <span class="tt">فہرستِ عطیات و بقایا</span>
+            <span class="ts">تلاش، وصولی، ترمیم</span>
+          </div>
+
+          <div class="home-tile" onclick="openTab('dashboard')">
+            <span class="tile-ic ic-blue">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6" rx="1"/><rect x="11" y="7" width="3" height="10" rx="1"/><rect x="16" y="4" width="3" height="13" rx="1"/></svg>
+            </span>
+            <span class="tt">ڈیش بورڈ / حساب</span>
+            <span class="ts">علاقہ و سفیر خلاصہ</span>
+          </div>
+
+          <div class="home-tile admin-only hidden" onclick="openTab('print')">
+            <span class="tile-ic ic-green">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>
+            </span>
+            <span class="tt">روداد / بکلیٹ پرنٹ</span>
+            <span class="ts">A4 سیدھا + بکلیٹ</span>
+          </div>
+
+          <div class="home-tile admin-only hidden" onclick="openTab('audit')">
+            <span class="tile-ic ic-purple">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 8-7 9-3.5-1-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <span class="tt">آڈٹ لاگ</span>
+            <span class="ts">ہر تبدیلی و ڈلیٹ ریکارڈ</span>
+          </div>
+
+          <div class="home-tile admin-only hidden" onclick="openTab('admin')">
+            <span class="tile-ic ic-slate">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1-2 2-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21h-2.8v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1-2-2 .1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3v-2.8h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1 2-2 .1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3h2.8v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1 2 2-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21v2.8h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+            </span>
+            <span class="tt">اساتذہ و سیٹنگز</span>
+            <span class="ts">اسٹاف، لوگو، کور پیج</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. NEW ENTRY FORM -->
+      <section id="scr-add" class="hidden">
+        <div class="sec-bar">
+          <h3 class="sec-title">نیا عطیہ درج کریں</h3>
+          <button class="back-btn" onclick="openTab('home')">واپس ہوم</button>
+        </div>
+
+        <div class="card">
+          <div class="row-2">
+            <div class="field">
+              <label>علاقہ / شہر *</label>
+              <div style="display:flex; gap:6px;">
+                <select id="f-area" style="flex:1;"></select>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openAreaAddModal()">+ نیا</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="openAreaManagerModal()" title="علاقہ ایڈٹ / ڈیلیٹ کریں">مینج</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>تاریخ</label>
+              <input id="f-date" class="num-input" type="date">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>اسمائے گرامی (عطیہ دہندہ کا نام) *</label>
+            <input id="f-name" placeholder="مثلاً: حاجی عبدالقیوم صاحب">
+          </div>
+
+          <div class="field">
+            <label style="display:flex; justify-content:space-between; align-items:center;">
+              <span>پتہ</span>
+              <button type="button" class="pill" style="padding:2px 10px; font-size:11.5px;" onclick="setDittoAddress()">〃 〃 پچھلا پتہ دوہرائیں</button>
+            </label>
+            <input id="f-addr" placeholder="محلہ / گاؤں / دکان کا پتہ">
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>موبائل نمبر (اختیاری — واٹس ایپ کے لیے)</label>
+              <input id="f-mob" class="num-input" maxlength="10" inputmode="numeric" placeholder="9876543210">
+            </div>
+            <div class="field">
+              <label>طریقہ ادائیگی</label>
+              <select id="f-mode">
+                <option value="نقد">نقد (Cash)</option>
+                <option value="UPI">UPI / آن لائن</option>
+                <option value="بینک">بینک ٹرانسفر</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label>کل رقم / وعدہ (₹) *</label>
+              <input id="f-total" class="num-input" type="number" min="1" inputmode="numeric" placeholder="1000" oninput="onTotalInput()">
+            </div>
+            <div class="field">
+              <label>ابھی وصول شدہ رقم (₹) *</label>
+              <input id="f-paid" class="num-input" type="number" min="0" inputmode="numeric" placeholder="1000" oninput="updateLiveBalance()">
+            </div>
+          </div>
+
+          <div class="amt-chips">
+            <button type="button" class="amt-chip" onclick="setQuickAmt(100)">₹100</button>
+            <button type="button" class="amt-chip" onclick="setQuickAmt(200)">₹200</button>
+            <button type="button" class="amt-chip" onclick="setQuickAmt(500)">₹500</button>
+            <button type="button" class="amt-chip" onclick="setQuickAmt(1000)">₹1,000</button>
+            <button type="button" class="amt-chip" onclick="setQuickAmt(2000)">₹2,000</button>
+            <button type="button" class="amt-chip" onclick="setQuickAmt(5000)">₹5,000</button>
+          </div>
+
+          <div class="pill-row">
+            <button type="button" class="pill" onclick="setPayQuick('full')">مکمل وصول (Paid)</button>
+            <button type="button" class="pill" onclick="setPayQuick('pending')">بعد میں دیں گے (Pending)</button>
+            <span id="f-bal-badge" class="badge b-paid" style="margin-right:auto;">بقایا: <span class="num">0</span></span>
+          </div>
+
+          <div class="row-2" style="margin-top:6px;">
+            <button id="btn-save-entry" class="btn btn-primary btn-block" onclick="submitNewEntry(false)">محفوظ کریں اور رسید دیکھیں</button>
+            <button id="btn-save-next" class="btn btn-outline btn-block" onclick="submitNewEntry(true)">محفوظ کریں اور اگلا لکھیں</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ENTRIES & PENDING LIST -->
+      <section id="scr-list" class="hidden">
+        <div class="sec-bar">
+          <h3 class="sec-title">فہرستِ عطیات و بقایا</h3>
+          <button class="back-btn" onclick="openTab('home')">واپس ہوم</button>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <div class="row-2" style="margin-bottom:8px;">
+            <input id="q-search" placeholder="نام، علاقہ یا رسید نمبر تلاش کریں..." oninput="renderEntriesList()" style="padding:9px 12px; border:1.5px solid var(--border); border-radius:10px; font-family:var(--urdu); font-size:15px;">
+            <select id="q-area" onchange="renderEntriesList()" style="padding:9px 12px; border:1.5px solid var(--border); border-radius:10px; font-family:var(--urdu); font-size:15px;"></select>
+          </div>
+          <div class="pill-row" id="list-filter-pills" style="margin-bottom:0;">
+            <button class="pill active" data-flt="ALL" onclick="setListFilter('ALL', this)">سب</button>
+            <button class="pill" data-flt="PAID" onclick="setListFilter('PAID', this)">مکمل (Paid)</button>
+            <button class="pill" data-flt="DUE" onclick="setListFilter('DUE', this)">بقایا / جزوی</button>
+            <button class="pill admin-only hidden" data-flt="DEL" onclick="setListFilter('DEL', this)">ڈلیٹ شدہ</button>
+          </div>
+        </div>
+        <div id="entries-container" class="entries-grid"></div>
+      </section>
+
+      <!-- 4. DASHBOARD (Opens ONLY when tapped!) -->
+      <section id="scr-dashboard" class="hidden">
+        <div class="sec-bar" style="flex-wrap:wrap;">
+          <h3 class="sec-title">ڈیش بورڈ / مالی خلاصہ</h3>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <button class="btn btn-primary btn-sm" onclick="openHisaabPrintModal()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>
+              حساب پرنٹ / PDF
+            </button>
+            <button class="back-btn" onclick="openTab('home')">واپس ہوم</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-lbl">کل وعدہ / رقم</div><div id="k-total" class="kpi-val">₹0</div></div>
+          <div class="kpi"><div class="kpi-lbl">کل وصول شدہ</div><div id="k-paid" class="kpi-val">₹0</div></div>
+          <div class="kpi warn"><div class="kpi-lbl">کل بقایا (Pending)</div><div id="k-bal" class="kpi-val">₹0</div></div>
+          <div class="kpi blue"><div class="kpi-lbl">کل عطیہ دہندگان</div><div id="k-cnt" class="kpi-val">0</div></div>
+        </div>
+
+        <div class="card" style="padding:12px 14px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
+            <h3 style="margin:0; font-size:16px; color:var(--primary-dark);">وصولی کی تقسیم (نقد بمقابلہ آن لائن)</h3>
+            <span id="k-mode-ratio" style="font-size:12px; color:var(--muted); background:#f0fdf4; border:1px solid #bbf7d0; padding:2px 10px; border-radius:999px;">نقد: ₹0 | آن لائن: ₹0</span>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
+            <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:10px 8px; text-align:center;">
+              <div style="font-size:12px; color:#166534;">نقد (Cash)</div>
+              <div id="k-cash" class="num" style="font-size:18px; font-weight:700; color:#14532d; margin-top:2px;">₹0</div>
+            </div>
+            <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:10px 8px; text-align:center;">
+              <div style="font-size:12px; color:#1e40af;">UPI / آن لائن</div>
+              <div id="k-upi" class="num" style="font-size:18px; font-weight:700; color:#1d4ed8; margin-top:2px;">₹0</div>
+            </div>
+            <div style="background:#fefce8; border:1px solid #fde68a; border-radius:10px; padding:10px 8px; text-align:center;">
+              <div style="font-size:12px; color:#854d0e;">بینک ٹرانسفر</div>
+              <div id="k-bank" class="num" style="font-size:18px; font-weight:700; color:#b45309; margin-top:2px;">₹0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-tables">
+          <div class="card">
+            <h3 style="margin:0 0 8px; color:var(--primary-dark);">علاقہ وار خلاصہ</h3>
+            <div style="overflow-x:auto;"><table class="data-tbl" id="tbl-area-sum"></table></div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px; color:var(--primary-dark);">سفیر / ٹیچر وار وصولی</h3>
+            <div style="overflow-x:auto;"><table class="data-tbl" id="tbl-col-sum"></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PRINT & BOOKLET GENERATOR (Admin Only) -->
+      <section id="scr-print" class="hidden">
+        <div class="sec-bar">
+          <h3 class="sec-title">روداد پرنٹ اور A4 بکلیٹ</h3>
+          <button class="back-btn" onclick="openTab('home')">واپس ہوم</button>
+        </div>
+
+        <div class="card">
+          <p style="font-size:13.5px; color:var(--muted); margin:0 0 12px;">
+            صاف بلیک اینڈ وائٹ کتابی انداز — سفید بیک گراؤنڈ، کالی لکیریں، انگلش نمبر، مسلسل علاقے بغیر خالی صفحے کے۔
+          </p>
+          <div class="row-2">
+            <div class="field">
+              <label>کون سی انٹریاں شامل ہوں؟</label>
+              <select id="pr-filter">
+                <option value="PAID_ONLY">صرف وصول شدہ رقم والی (Paid + Partial)</option>
+                <option value="ALL_ACTIVE">تمام بشمول مکمل بقایا (All Active)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>رقم کالم میں کیا چھپے؟</label>
+              <select id="pr-amt-mode">
+                <option value="PAID">وصول شدہ رقم (Paid Amount)</option>
+                <option value="TOTAL">کل وعدہ رقم (Total Amount)</option>
+                <option value="FULL">مکمل تفصیل — کل / وصول / بقایا</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="max-width:340px;">
+            <label>ہر A5 بکلیٹ صفحے پر زیادہ سے زیادہ سطریں (Rows/page)</label>
+            <input id="pr-rpp" class="num-input" type="number" min="10" max="24" value="16">
+          </div>
+
+          <div style="display:grid; gap:10px; margin-top:12px;">
+            <button class="btn btn-primary btn-block" onclick="printDirectA4()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>
+              عام A4 سیدھا پرنٹ / PDF (بغیر بکلیٹ)
+            </button>
+            <div class="row-2">
+              <button class="btn btn-outline btn-block" onclick="printBookletSide(1)">A4 بکلیٹ — Side 1 (Front)</button>
+              <button class="btn btn-outline btn-block" onclick="printBookletSide(2)">A4 بکلیٹ — Side 2 (Back)</button>
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-top:12px;">
+            نوٹ: پرنٹ ونڈو کھلنے پر Destination میں <b>Save as PDF</b> یا اپنا <b>Brother Printer</b> منتخب کریں، اور Margins کو <b>Minimum / None</b> رکھیں۔
+          </p>
+        </div>
+      </section>
+
+      <!-- 6. AUDIT LOG (Admin Only) -->
+      <section id="scr-audit" class="hidden">
+        <div class="sec-bar">
+          <h3 class="sec-title">آڈٹ لاگ (ترمیم و ڈلیٹ ریکارڈ)</h3>
+          <button class="back-btn" onclick="openTab('home')">واپس ہوم</button>
+        </div>
+        <div id="audit-container" class="entries-grid"></div>
+      </section>
+
+      <!-- 7. ADMIN STAFF & SETTINGS -->
+      <section id="scr-admin" class="hidden">
+        <div class="sec-bar">
+          <h3 class="sec-title">اساتذہ و سیٹنگز</h3>
+          <button class="back-btn" onclick="openTab('home')">واپس ہوم</button>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+            <h3 style="margin:0; color:var(--primary-dark);">علاقہ جات مینجمنٹ (Areas)</h3>
+            <button class="btn btn-primary btn-sm" onclick="openAreaAddModal()">+ نیا علاقہ</button>
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">علاقہ منتخب کریں — نیچے ایڈٹ اور ڈیلیٹ کا آپشن کھل جائے گا۔ نام بدلنے پر پرانی تمام انٹریوں میں بھی خود بخود اپڈیٹ ہو جائے گا۔</div>
+          <div id="areas-admin-container"></div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px; flex-wrap:wrap;">
+            <h3 style="margin:0; color:var(--primary-dark);">اساتذہ و ایڈمن مینجمنٹ</h3>
+            <button class="btn btn-primary btn-sm" onclick="openUserModal(null)">+ نیا ٹیچر / ایڈمن</button>
+          </div>
+          <div id="users-container" class="entries-grid"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 10px; color:var(--primary-dark);">مدرسہ اور کور پیج سیٹنگز</h3>
+          <div class="row-2">
+            <div class="field"><label>مدرسہ کا نام</label><input id="st-mname"></div>
+            <div class="field"><label>روداد عنوان</label><input id="st-rtitle"></div>
+          </div>
+          <div class="field"><label>پتہ</label><input id="st-maddr"></div>
+          <div class="row-2">
+            <div class="field"><label>موجودہ سال</label><input id="st-yr" class="num-input"></div>
+            <div class="field"><label>ہجری و عیسوی سال لائن</label><input id="st-hyr"></div>
+          </div>
+          <div class="field"><label>کور پیج فوٹر</label><input id="st-cfoot"></div>
+          <div class="field"><label>ہوم اسکرین تعارف / چندہ پیغام</label><textarea id="st-wmsg" rows="3"></textarea></div>
+          <div class="field"><label>رسید دعائیہ کلمات</label><input id="st-dua"></div>
+          <div class="field"><label>مدرسہ لوگو / فوٹو لنک (اختیاری URL)</label><input id="st-logo" class="num-input" placeholder="https://..."></div>
+          <button class="btn btn-primary btn-block" onclick="submitSettings()">سیٹنگز محفوظ کریں</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav id="bottom-nav" class="bottom-nav hidden">
+  <button class="bnav-btn active" data-tab="home" onclick="openTab('home')">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+    <span>ہوم</span>
+  </button>
+  <button class="bnav-btn" data-tab="add" onclick="openTab('add')">
+    <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+    <span>نیا عطیہ</span>
+  </button>
+  <button class="bnav-btn" data-tab="list" onclick="openTab('list')">
+    <span id="bn-due-badge" class="bnav-dot hidden">0</span>
+    <svg class="ico" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+    <span>فہرست</span>
+  </button>
+  <button class="bnav-btn" data-tab="dashboard" onclick="openTab('dashboard')">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="6" rx="1"/><rect x="11" y="7" width="3" height="10" rx="1"/><rect x="16" y="4" width="3" height="13" rx="1"/></svg>
+    <span>حساب</span>
+  </button>
+  <button class="bnav-btn admin-only hidden" data-tab="print" onclick="openTab('print')">
+    <svg class="ico" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>
+    <span>پرنٹ</span>
+  </button>
+</nav>
+
+<!-- UNIVERSAL MODAL -->
+<div id="modal-bg" class="modal-bg hidden" onclick="onModalBgClick(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <div id="modal-title" class="modal-title"></div>
+      <button class="btn btn-outline btn-sm" onclick="closeModal()">بند کریں</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<canvas id="receipt-canvas" width="900" height="1060" class="hidden"></canvas>
+
+<script>
+// ============================================================================
+// GLOBAL STATE
+// ============================================================================
+var STATE = {
+  token: localStorage.getItem('atiyat_token') || '',
+  user: null,
+  settings: {},
+  areas: [],
+  entries: [],
+  users: [],
+  auditLogs: [],
+  listFilter: 'ALL',
+  currentReceiptEntry: null,
+  lastAddress: localStorage.getItem('atiyat_last_addr') || ''
+};
+
+var OFFLINE_KEY = 'atiyat_offline_queue_v1';
+
+// ============================================================================
+// STANDALONE LOCALSTORAGE DEMO ENGINE (NO GOOGLE SHEET / NO LOGIN REQUIRED)
+// ============================================================================
+var DEMO_STORAGE_KEY = 'madrasa_atiyat_live_demo_v6';
+var DEMO_MAX_NEW_ENTRIES = 10;
+
+function demoDaysAgoISO(daysAgo) {
+  var d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+
+function demoSeedData() {
+  var d0 = demoDaysAgoISO(0);
+  var d1 = demoDaysAgoISO(1);
+  var d2 = demoDaysAgoISO(2);
+  var d4 = demoDaysAgoISO(4);
+  var d8 = demoDaysAgoISO(8);
+  var d15 = demoDaysAgoISO(15);
+  var d35 = demoDaysAgoISO(35);
+  var d42 = demoDaysAgoISO(42);
+
+  return {
+    mode: 'DEMO', // 'DEMO' or 'BLANK'
+    role: 'Admin', // 'Admin' or 'Safir'
+    userCreatedCount: 0,
+    nextReceiptNum: 111,
+    settings: {
+      madrasa_name: 'مدرسہ اسلامیہ دارالعلوم (ڈیمو)',
+      madrasa_address: 'ماڈل ٹاؤن، لکھنؤ، یوپی (انڈیا)',
+      current_year: '1447-48ھ مطابق 2025-26ء',
+      welcome_msg: 'یہ لائیو ڈیمو ورژن ہے — آپ خود علاقہ شامل کریں، نئی انٹری درج کریں، واٹس ایپ پر PNG رسید شیئر کریں اور حساب PDF پرنٹ چیک کریں۔ مکمل سیٹ اپ کے لیے رابطہ: 8052201059',
+      logo_url: ''
+    },
+    areas: [
+      { areaId: 'AREA-01', name: 'لکھنؤ شہر', order: 1 },
+      { areaId: 'AREA-02', name: 'بارہ بنکی', order: 2 },
+      { areaId: 'AREA-03', name: 'بستی بازار', order: 3 },
+      { areaId: 'AREA-04', name: 'کانپور روڈ', order: 4 }
+    ],
+    users: [
+      { userId: 'USR-01', name: 'مولانا احمد رضا', mobile: '9800000001', role: 'Admin', active: 'Yes' },
+      { userId: 'USR-02', name: 'حافظ سلمان قاسمی', mobile: '9800000002', role: 'Safir', active: 'Yes' },
+      { userId: 'USR-03', name: 'قاری عمران ندوی', mobile: '9800000003', role: 'Safir', active: 'Yes' }
+    ],
+    entries: [
+      {
+        entryId: 'ENT-101', receiptNo: 'R-0101', date: d0, academicYear: '1447-48ھ مطابق 2025-26ء',
+        area: 'لکھنؤ شہر', donorName: 'حاجی عبدالقیوم صاحب', address: 'امین آباد', phone: '9876543210',
+        totalAmount: 5000, paidAmount: 5000, balanceDue: 0, paymentMode: 'نقد (Cash)',
+        paymentHistory: [{ date: d0, amount: 5000, mode: 'نقد (Cash)' }],
+        collectorId: 'USR-02', collectorName: 'حافظ سلمان قاسمی', notes: 'زکوٰۃ و عطیات', status: 'Active'
+      },
+      {
+        entryId: 'ENT-102', receiptNo: 'R-0102', date: d0, academicYear: '1447-48ھ مطابق 2025-26ء',
+        area: 'بارہ بنکی', donorName: 'جناب محمد شفیق انصاری', address: 'نواب گنج', phone: '9876501122',
+        totalAmount: 10000, paidAmount: 6000, balanceDue: 4000, paymentMode: 'UPI / آن لائن',
+        paymentHistory: [
+          { date: d4, amount: 3000, mode: 'نقد (Cash)' },
+          { date: d0, amount: 3000, mode: 'UPI / آن لائن' }
+        ],
+        collectorId: 'USR-02', collectorName: 'حافظ سلمان قاسمی', notes: 'دوسری قسط وصول', status: 'Active'
+      },
+      {
+        entryId: 'ENT-103', receiptNo: 'R-0103', date: d1, academicYear: '1447-48ھ مطابق 2025-26ء',
+        area: 'لکھنؤ شہر', donorName: 'ڈاکٹر خالد محمود صاحب', address: 'گومتی نگر', phone: '9811223344',
+        totalAmount: 15000, paidAmount: 15000, balanceDue: 0, paymentMode: 'بینک ٹرانسفر',
+        paymentHistory: [{ date: d1, amount: 15000, mode: 'بینک ٹرانسفر' }],
+        collectorId: 'USR-01', collectorName: 'مولانا احمد رضا', notes: 'تعمیراتی فنڈ', status: 'Active'
+      },
+      {
+        entryId: 'ENT-104', receiptNo: 'R-0104', date: d2, academicYear: '1447-48ھ مطابق 2025-26ء',
+        area: 'بستی بازار', donorName: 'حاجی مشتاق احمد صاحب', address: 'گاندھی نگر', phone: '9822334455',
+        totalAmount: 3000, paidAmount: 1500, balanceDue: 1500, paymentMode: 'نقد (Cash)',
+        paymentHistory: [{ date: d2, amount: 1500, mode: 'نقد (Cash)' }],
+        collectorId: 'USR-03', collectorName: 'قاری عمران ندوی', notes: 'بقیہ اگلے ہفتے', status: 'Active'
+      },
+      {
+        entryId: 'ENT-105', receiptNo: 'R-0105', date: d2, academicYear: '1447-48ھ مطابق 2025-26ء',
+        area: 'کانپور روڈ', donorName: 'ماسٹر ندیم اختر صاحب', address: 'عالم باغ', phone: '9833445566',
+        totalAmount: 2500, paidAmount: 0, balanceDue: 2500, paymentMode: 'نقد (Cash)',
+        paymentHistory: [],
+        collectorId: 'USR-02', collectorName: 'حافظ سلمان قاسمی', notes: 'وعدہ درج', status: 'Active'
+      },
+      {
+        entryId: 'ENT-106', receiptNo: 'R-0106', date: d4, academicYear: '1447-48ھ مطابق 2025-26ء',
+        area: 'بارہ بنکی', donorName: 'جناب عارف حسین صاحب', address: 'فتح پور روڈ', phone: '9844556677',
+        totalAmount: 2100, paidAmount: 2100, balanceDue: 0, paymentMode: 'UPI / آن لائن',
+        paymentHistory: [{ date: d4, amount: 2100, mode: 'UPI / آن لائن' }],
+        collectorId: 'USR-02', collectorName: 'حافظ سلمان قاسمی', notes: '', status: 'Active'
+      },
+      {
+        entryId: 'ENT-107', receiptNo: 'R-0107', date: d8, academicYear: '1447-48ھ مطابق 2025-26ء',
+        area: 'بستی بازار', donorName: 'مولوی ساجد علی صاحب', address: 'مین چوک', phone: '9855667788',
+        totalAmount: 5100, paidAmount: 5100, balanceDue: 0, paymentMode: 'نقد (Cash)',
+        paymentHistory: [{ date: d8, amount: 5100, mode: 'نقد (Cash)' }],
+        collectorId: 'USR-03', collectorName: 'قاری عمران ندوی', notes: 'سالانہ تعاون', status: 'Active'
+      },
+      {
+        entryId: 'ENT-108', receiptNo: 'R-0108', date: d15, academicYear: '1447-48ھ مطابق 2025-26ء',
+        area: 'کانپور روڈ', donorName: 'جناب زبیر عالم صاحب', address: 'کرشنا نگر', phone: '9866778899',
+        totalAmount: 4000, paidAmount: 2000, balanceDue: 2000, paymentMode: 'UPI / آن لائن',
+        paymentHistory: [{ date: d15, amount: 2000, mode: 'UPI / آن لائن' }],
+        collectorId: 'USR-01', collectorName: 'مولانا احمد رضا', notes: 'پہلی قسط', status: 'Active'
+      },
+      {
+        entryId: 'ENT-109', receiptNo: 'R-0109', date: d35, academicYear: '1447-48ھ مطابق 2025-26ء',
+        area: 'لکھنؤ شہر', donorName: 'حاجی فخرالدین صاحب', address: 'چوک بازار', phone: '9877889900',
+        totalAmount: 11000, paidAmount: 11000, balanceDue: 0, paymentMode: 'بینک ٹرانسفر',
+        paymentHistory: [{ date: d35, amount: 11000, mode: 'بینک ٹرانسفر' }],
+        collectorId: 'USR-01', collectorName: 'مولانا احمد رضا', notes: 'مدرسہ فنڈ', status: 'Active'
+      },
+      {
+        entryId: 'ENT-110', receiptNo: 'R-0110', date: d42, academicYear: '1447-48ھ مطابق 2025-26ء',
+        area: 'بارہ بنکی', donorName: 'جناب طارق جمیل صاحب', address: 'سول لائن', phone: '9888990011',
+        totalAmount: 2000, paidAmount: 0, balanceDue: 2000, paymentMode: 'نقد (Cash)',
+        paymentHistory: [],
+        collectorId: 'USR-03', collectorName: 'قاری عمران ندوی', notes: 'فون پر وعدہ', status: 'Active'
+      }
+    ],
+    auditLogs: [
+      {
+        timestamp: d0 + ' 10:15',
+        action: 'COLLECT',
+        doneBy: 'حافظ سلمان قاسمی',
+        role: 'Safir',
+        receiptNo: 'R-0102',
+        summary: 'دوسری قسط ₹3,000 وصول (UPI / آن لائن)',
+        oldData: JSON.stringify({ donorName: 'جناب محمد شفیق انصاری', paidAmount: 3000, balanceDue: 7000 }),
+        newData: JSON.stringify({ donorName: 'جناب محمد شفیق انصاری', paidAmount: 6000, balanceDue: 4000 })
+      }
+    ]
+  };
+}
+
+function demoLoadDB() {
+  try {
+    var raw = localStorage.getItem(DEMO_STORAGE_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.settings && Array.isArray(parsed.entries)) return parsed;
+    }
+  } catch (e) {}
+  var fresh = demoSeedData();
+  demoSaveDB(fresh);
+  return fresh;
+}
+
+function demoSaveDB(db) {
+  try { localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+}
+
+function demoCurrentUser(db) {
+  if (db.role === 'Safir') return db.users[1]; // حافظ سلمان قاسمی
+  return db.users[0]; // مولانا احمد رضا (Admin)
+}
+
+function updateDemoBarUI(db) {
+  var roleBtn = document.getElementById('btn-demo-role');
+  var modeTxt = document.getElementById('demo-mode-txt');
+  var blankBtn = document.getElementById('btn-demo-blank');
+  if (roleBtn) {
+    roleBtn.textContent = (db.role === 'Admin')
+      ? 'رول: ایڈمن (سفیر ویو دیکھیں)'
+      : 'رول: سفیر (ایڈمن ویو دیکھیں)';
+  }
+  if (modeTxt) {
+    var rem = Math.max(0, DEMO_MAX_NEW_ENTRIES - (db.userCreatedCount || 0));
+    if (db.mode === 'BLANK') {
+      modeTxt.textContent = 'خالی ٹیسٹ موڈ (صرف آپ کا ڈیٹا — باقی ٹیسٹ انٹریاں: ' + rem + ')';
+    } else {
+      modeTxt.textContent = '10 ڈمی انٹریاں لوڈ ہیں (مزید ' + rem + ' نئی انٹریاں ٹیسٹ کریں)';
+    }
+  }
+  if (blankBtn) {
+    blankBtn.classList.toggle('hidden', db.mode === 'BLANK');
+  }
+}
+
+function demoToggleRole() {
+  var db = demoLoadDB();
+  db.role = (db.role === 'Admin') ? 'Safir' : 'Admin';
+  demoSaveDB(db);
+  var u = demoCurrentUser(db);
+  onAuthSuccess('DEMO_TOKEN', u, db.settings, db.areas);
+  updateDemoBarUI(db);
+  toast(db.role === 'Admin' ? 'اب آپ ایڈمن (مکمل مدرسہ) ویو دیکھ رہے ہیں' : 'اب آپ سفیر (حافظ سلمان قاسمی) ویو دیکھ رہے ہیں', 'ok');
+}
+
+function demoStartBlank() {
+  var db = demoLoadDB();
+  db.mode = 'BLANK';
+  db.entries = [];
+  db.auditLogs = [];
+  db.userCreatedCount = 0;
+  db.nextReceiptNum = 1;
+  demoSaveDB(db);
+  var u = demoCurrentUser(db);
+  onAuthSuccess('DEMO_TOKEN', u, db.settings, db.areas);
+  updateDemoBarUI(db);
+  openTab('add');
+  toast('خالی موڈ شروع! اب ₹0 سے اپنی خود کی ٹیسٹ انٹری درج کریں۔', 'ok');
+}
+
+function demoResetData() {
+  var fresh = demoSeedData();
+  demoSaveDB(fresh);
+  var u = demoCurrentUser(fresh);
+  onAuthSuccess('DEMO_TOKEN', u, fresh.settings, fresh.areas);
+  updateDemoBarUI(fresh);
+  openTab('home');
+  toast('10 ڈمی انٹریاں دوبارہ لوڈ ہو گئیں!', 'ok');
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('f-date').value = todayISO();
+  renderOfflineBanner();
+  var db = demoLoadDB();
+  var u = demoCurrentUser(db);
+  onAuthSuccess('DEMO_TOKEN', u, db.settings, db.areas);
+  updateDemoBarUI(db);
+});
+
+function loadBootstrap() { demoResetData(); }
+function submitFirstSetup() {}
+function submitLogin() {}
+
+function onAuthSuccess(token, user, settings, areas) {
+  STATE.token = token;
+  STATE.user = user;
+  STATE.settings = settings || {};
+  STATE.areas = areas || [];
+  localStorage.setItem('atiyat_token', token);
+
+  var mName = STATE.settings.madrasa_name || 'مدرسہ اسلامیہ دارالعلوم (ڈیمو)';
+  var uSub = user.name + ' (' + user.role + ')';
+  document.getElementById('tb-madrasa').textContent = mName;
+  document.getElementById('tb-user').textContent = uSub;
+  document.getElementById('sb-madrasa').textContent = mName;
+  document.getElementById('sb-user').textContent = uSub;
+
+  document.getElementById('app-shell').classList.add('authed');
+  showEl('topbar');
+  showEl('sidebar');
+  showEl('bottom-nav');
+
+  var adminEls = document.querySelectorAll('.admin-only');
+  for (var i = 0; i < adminEls.length; i++) {
+    adminEls[i].classList.toggle('hidden', user.role !== 'Admin');
+  }
+
+  applyHomeWelcome();
+  populateAreaDropdowns();
+  openTab('home'); // ALWAYS land on Welcome Cover first (no financial totals!)
+  refreshData();
+  syncOfflineQueue(false);
+}
+
+function logout() {
+  localStorage.removeItem('atiyat_token');
+  STATE.token = '';
+  STATE.user = null;
+  document.getElementById('app-shell').classList.remove('authed');
+  hideEl('topbar');
+  hideEl('sidebar');
+  hideEl('bottom-nav');
+  hideAllScreens();
+  showEl('scr-login');
+}
+
+// ============================================================================
+// NAVIGATION, BADGES & WELCOME COVER
+// ============================================================================
+function openTab(tab) {
+  hideAllScreens();
+  showEl('scr-' + tab);
+
+  var homeBtn = document.getElementById('tb-home-btn');
+  if (homeBtn) homeBtn.classList.toggle('hidden', tab === 'home');
+
+  var navBtns = document.querySelectorAll('.bnav-btn, .sb-btn');
+  for (var i = 0; i < navBtns.length; i++) {
+    navBtns[i].classList.toggle('active', navBtns[i].getAttribute('data-tab') === tab);
+  }
+  if (tab === 'list') renderEntriesList();
+  if (tab === 'dashboard') renderDashboard();
+  if (tab === 'audit') renderAuditLog();
+  if (tab === 'admin') renderAdminPanel();
+  window.scrollTo(0, 0);
+}
+
+function applyHomeWelcome() {
+  var s = STATE.settings || {};
+  document.getElementById('hm-name').textContent = s.madrasa_name || 'مدرسہ اسلامیہ دارالعلوم (ڈیمو)';
+  document.getElementById('hm-addr').textContent = s.madrasa_address || '';
+  document.getElementById('hm-msg').textContent = s.welcome_message || 'عطیات پورٹل میں خوش آمدید';
+  var logoBox = document.getElementById('hm-logo');
+  if (s.logo_url) {
+    logoBox.innerHTML = '<img src="' + esc(s.logo_url) + '" alt="Logo">';
+  } else {
+    logoBox.innerHTML = '<svg viewBox="0 0 80 80" width="60" height="60" fill="none"><path d="M14,62 L14,38 Q29,38 40,14 Q51,38 66,38 L66,62 Z" stroke="#14532d" stroke-width="3.5"/><path d="M32,62 L32,48 Q40,39 48,48 L48,62" stroke="#b45309" stroke-width="2.5"/><circle cx="40" cy="28" r="4" fill="#14532d"/></svg>';
+  }
+}
+
+function updateDueBadges() {
+  var dueCnt = 0;
+  for (var i = 0; i < STATE.entries.length; i++) {
+    if (STATE.entries[i].status === 'Active' && STATE.entries[i].balanceDue > 0) dueCnt++;
+  }
+  ['hm-due-badge', 'bn-due-badge', 'sb-due-badge'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = String(dueCnt);
+    el.classList.toggle('hidden', dueCnt === 0);
+  });
+}
+
+function refreshData(cb) {
+  if (!STATE.token) return;
+  runServer('getAppData', [STATE.token, STATE.settings.current_year || ''], function(res) {
+    if (!res || !res.ok) return;
+    STATE.entries = res.entries || [];
+    STATE.areas = res.areas || STATE.areas;
+    STATE.settings = res.settings || STATE.settings;
+    STATE.users = res.users || [];
+    STATE.auditLogs = res.auditLogs || [];
+    applyHomeWelcome();
+    populateAreaDropdowns();
+    updateDueBadges();
+    if (!document.getElementById('scr-list').classList.contains('hidden')) renderEntriesList();
+    if (!document.getElementById('scr-dashboard').classList.contains('hidden')) renderDashboard();
+    if (!document.getElementById('scr-audit').classList.contains('hidden')) renderAuditLog();
+    if (!document.getElementById('scr-admin').classList.contains('hidden')) renderAdminPanel();
+    if (cb) cb();
+  });
+}
+
+function populateAreaDropdowns() {
+  var fArea = document.getElementById('f-area');
+  var qArea = document.getElementById('q-area');
+  var prevF = fArea.value, prevQ = qArea.value;
+  var opts = '';
+  for (var i = 0; i < STATE.areas.length; i++) {
+    opts += '<option value="' + esc(STATE.areas[i].name) + '">' + esc(STATE.areas[i].name) + '</option>';
+  }
+  fArea.innerHTML = opts;
+  qArea.innerHTML = '<option value="ALL">تمام علاقے</option>' + opts;
+  if (prevF) fArea.value = prevF;
+  if (prevQ) qArea.value = prevQ;
+}
+
+// ============================================================================
+// NEW ENTRY + QUICK AMOUNTS + SAVE & NEXT + OFFLINE SYNC
+// ============================================================================
+function setQuickAmt(n) {
+  document.getElementById('f-total').value = n;
+  document.getElementById('f-paid').value = n;
+  updateLiveBalance();
+}
+
+function onTotalInput() {
+  var t = Number(val('f-total')) || 0;
+  document.getElementById('f-paid').value = t > 0 ? t : '';
+  updateLiveBalance();
+}
+
+function setPayQuick(mode) {
+  var t = Number(val('f-total')) || 0;
+  document.getElementById('f-paid').value = (mode === 'full') ? t : 0;
+  updateLiveBalance();
+}
+
+function updateLiveBalance() {
+  var t = Number(val('f-total')) || 0;
+  var p = Number(val('f-paid')) || 0;
+  var b = Math.max(0, t - p);
+  var badge = document.getElementById('f-bal-badge');
+  badge.innerHTML = 'بقایا: <span class="num">₹' + fmtNum(b) + '</span>';
+  badge.className = 'badge ' + (b === 0 ? 'b-paid' : (p === 0 ? 'b-pending' : 'b-partial'));
+}
+
+function setDittoAddress() {
+  document.getElementById('f-addr').value = '〃   〃';
+}
+
+function promptNewArea() {
+  var nm = prompt('نئے علاقے یا شہر کا اردو نام درج کریں:');
+  if (!nm || !nm.trim()) return;
+  runServer('addArea', [STATE.token, nm.trim()], function(res) {
+    if (res && res.ok) {
+      STATE.areas = res.areas;
+      populateAreaDropdowns();
+      document.getElementById('f-area').value = nm.trim();
+      toast('نیا علاقہ شامل ہو گیا');
+    } else {
+      toast(res ? res.error : 'خرابی');
+    }
+  });
+}
+
+function submitNewEntry(saveAndNext) {
+  var area = val('f-area');
+  var donorName = val('f-name');
+  var address = val('f-addr');
+  var mobile = val('f-mob').replace(/[^0-9]/g, '');
+  var date = val('f-date') || todayISO();
+  var totalAmount = Number(val('f-total'));
+  var paidAmount = Number(val('f-paid'));
+  var paymentMode = val('f-mode');
+
+  if (!area || !donorName) return toast('علاقہ اور اسمائے گرامی درج کریں');
+  if (!totalAmount || totalAmount <= 0) return toast('صحیح کل رقم درج کریں');
+  if (isNaN(paidAmount) || paidAmount < 0 || paidAmount > totalAmount) return toast('وصول شدہ رقم درست درج کریں');
+
+  if (address && address.indexOf('〃') === -1) {
+    STATE.lastAddress = address;
+    localStorage.setItem('atiyat_last_addr', address);
+  }
+
+  var payload = {
+    clientReqId: 'REQ-' + Date.now() + '-' + Math.floor(1000 + Math.random() * 9000),
+    date: date,
+    year: STATE.settings.current_year || '2025-26',
+    area: area,
+    donorName: donorName,
+    address: address,
+    mobile: mobile,
+    totalAmount: totalAmount,
+    paidAmount: paidAmount,
+    paymentMode: paymentMode
+  };
+
+  if (!navigator.onLine) {
+    queueOfflineEntry(payload);
+    resetEntryForm(saveAndNext);
+    toast('آف لائن محفوظ ہو گیا! نیٹ آتے ہی سنک ہو جائے گا۔');
+    return;
+  }
+
+  var btnId = saveAndNext ? 'btn-save-next' : 'btn-save-entry';
+  var oldLbl = saveAndNext ? 'محفوظ کریں اور اگلا لکھیں' : 'محفوظ کریں اور رسید دیکھیں';
+  setBtnBusy('btn-save-entry', true, 'محفوظ ہو رہا ہے...');
+  setBtnBusy('btn-save-next', true, 'انتظار کریں...');
+
+  runServer('addEntry', [STATE.token, payload], function(res) {
+    setBtnBusy('btn-save-entry', false, 'محفوظ کریں اور رسید دیکھیں');
+    setBtnBusy('btn-save-next', false, 'محفوظ کریں اور اگلا لکھیں');
+    if (res && res.ok) {
+      resetEntryForm(saveAndNext);
+      STATE.entries.unshift(res.entry);
+      updateDueBadges();
+      toast('محفوظ ہو گیا — رسید: ' + res.entry.receiptNo);
+      if (saveAndNext) {
+        document.getElementById('f-name').focus();
+      } else {
+        openReceiptModal(res.entry);
+      }
+    } else {
+      toast(res ? res.error : 'خرابی پیش آئی');
+    }
+  }, function() {
+    setBtnBusy('btn-save-entry', false, 'محفوظ کریں اور رسید دیکھیں');
+    setBtnBusy('btn-save-next', false, 'محفوظ کریں اور اگلا لکھیں');
+    queueOfflineEntry(payload);
+    resetEntryForm(saveAndNext);
+    toast('نیٹ کمزور ہے — آف لائن محفوظ کر لیا گیا!');
+  });
+}
+
+function resetEntryForm(keepAreaDate) {
+  document.getElementById('f-name').value = '';
+  if (!keepAreaDate) document.getElementById('f-addr').value = '';
+  document.getElementById('f-mob').value = '';
+  document.getElementById('f-total').value = '';
+  document.getElementById('f-paid').value = '';
+  updateLiveBalance();
+}
+
+function getOfflineQueue() {
+  try { return JSON.parse(localStorage.getItem(OFFLINE_KEY) || '[]'); }
+  catch (e) { return []; }
+}
+
+function queueOfflineEntry(payload) {
+  var q = getOfflineQueue();
+  q.push(payload);
+  localStorage.setItem(OFFLINE_KEY, JSON.stringify(q));
+  renderOfflineBanner();
+}
+
+function renderOfflineBanner() {
+  var q = getOfflineQueue();
+  var b = document.getElementById('offline-banner');
+  if (q.length > 0 && STATE.user) {
+    document.getElementById('offline-banner-txt').innerHTML =
+      '<span class="num">' + q.length + '</span> انٹریاں آف لائن محفوظ ہیں — نیٹ ملنے پر سنک کریں';
+    b.classList.remove('hidden');
+  } else {
+    b.classList.add('hidden');
+  }
+}
+
+function syncOfflineQueue(showFeedback) {
+  var q = getOfflineQueue();
+  if (!STATE.token || q.length === 0) {
+    if (showFeedback) { refreshData(function() { toast('ڈیٹا تازہ ہو گیا'); }); }
+    return;
+  }
+  if (!navigator.onLine) {
+    if (showFeedback) toast('ابھی انٹرنیٹ بند ہے');
+    return;
+  }
+  var item = q[0];
+  runServer('addEntry', [STATE.token, item], function(res) {
+    if (res && res.ok) {
+      q.shift();
+      localStorage.setItem(OFFLINE_KEY, JSON.stringify(q));
+      renderOfflineBanner();
+      if (q.length > 0) {
+        syncOfflineQueue(showFeedback);
+      } else {
+        refreshData();
+        toast('تمام آف لائن انٹریاں سنک ہو گئیں!');
+      }
+    }
+  });
+}
+
+// ============================================================================
+// WHATSAPP TEXT RECEIPT + PENDING REMINDER + CANVAS PNG RECEIPT CARD
+// ============================================================================
+function openReceiptModal(entry) {
+  STATE.currentReceiptEntry = entry;
+  var html =
+    '<div style="background:#f0fdf4; border:1px solid #86efac; border-radius:12px; padding:12px; margin-bottom:12px; font-size:14px;">' +
+    '<div><b>رسید نمبر:</b> <span class="num">' + esc(entry.receiptNo) + '</span> &nbsp;|&nbsp; <b>تاریخ:</b> <span class="num">' + esc(entry.date) + '</span></div>' +
+    '<div><b>نام:</b> ' + esc(entry.donorName) + ' (' + esc(entry.area) + ')</div>' +
+    '<div><b>کل رقم:</b> <span class="num">₹' + fmtNum(entry.totalAmount) + '</span> | <b>وصول:</b> <span class="num">₹' + fmtNum(entry.paidAmount) + '</span> | <b>بقایا:</b> <span class="num">₹' + fmtNum(entry.balanceDue) + '</span></div>' +
+    '</div>' +
+    '<div style="display:grid; gap:10px;">' +
+    '<button class="btn btn-wa btn-block" onclick="shareReceiptImage(STATE.currentReceiptEntry, true)">رسید کارڈ امیج شیئر کریں (WhatsApp)</button>' +
+    '<button class="btn btn-outline btn-block" onclick="shareReceiptImage(STATE.currentReceiptEntry, false)">رسید کارڈ PNG ڈاؤن لوڈ کریں</button>' +
+    '<button class="btn btn-wa-soft btn-block" onclick="sendWhatsAppText(STATE.currentReceiptEntry)">واٹس ایپ میسج بھیجیں (Summary)</button>' +
+    '</div>';
+  openModal('ڈیجیٹل رسید — ' + entry.receiptNo, html);
+}
+
+function getEntryHistory(e) {
+  if (e && Array.isArray(e.paymentHistory) && e.paymentHistory.length > 0) {
+    return e.paymentHistory;
+  }
+  if (e && Number(e.paidAmount) > 0) {
+    return [{ date: e.date || '', amount: Number(e.paidAmount), mode: e.paymentMode || 'نقد' }];
+  }
+  return [];
+}
+
+function sendWhatsAppText(e) {
+  var s = STATE.settings || {};
+  var hist = getEntryHistory(e);
+  var lines = [
+    '*' + (s.madrasa_name || 'مدرسہ اسلامیہ دارالعلوم (ڈیمو)') + '*',
+    (s.madrasa_address || ''),
+    '------------------------',
+    '*عطیہ رسید (مکمل تفصیل)*',
+    'رسید نمبر: ' + e.receiptNo,
+    'اسمائے گرامی: ' + e.donorName,
+    'علاقہ / پتہ: ' + e.area + (e.address ? '، ' + e.address : '')
+  ];
+  if (hist.length > 0) {
+    lines.push('--- ادائیگی ہسٹری ---');
+    for (var i = 0; i < hist.length; i++) {
+      lines.push((i + 1) + '. ' + hist[i].date + ' — ₹' + fmtNum(hist[i].amount) + ' (' + (hist[i].mode || 'نقد') + ')');
+    }
+  }
+  lines.push('------------------------');
+  lines.push('کل وعدہ: ₹' + fmtNum(e.totalAmount));
+  lines.push('کل وصول شدہ: ₹' + fmtNum(e.paidAmount));
+  lines.push(e.balanceDue > 0 ? ('بقایا رقم: ₹' + fmtNum(e.balanceDue)) : 'حالت: مکمل وصول (PAID IN FULL)');
+  lines.push('وصول کنندہ: ' + e.collectorName);
+  lines.push('------------------------');
+  lines.push(s.receipt_dua || 'جزاک اللہ خیراً');
+
+  var txt = encodeURIComponent(lines.join('\n'));
+  var mob = String(e.mobile || '').replace(/[^0-9]/g, '');
+  var url = mob.length === 10 ? ('https://wa.me/91' + mob + '?text=' + txt) : ('https://wa.me/?text=' + txt);
+  window.open(url, '_blank');
+}
+
+function sendPendingReminder(id) {
+  var e = findEntry(id);
+  if (!e) return;
+  var s = STATE.settings || {};
+  var lines = [
+    'السلام علیکم و رحمۃ اللہ،',
+    '*' + (s.madrasa_name || 'مدرسہ اسلامیہ دارالعلوم (ڈیمو)') + '* کے لیے آپ کا تعاون قابلِ قدر ہے۔',
+    'رسید نمبر: ' + e.receiptNo,
+    'کل وعدہ: ₹' + fmtNum(e.totalAmount),
+    'وصول شدہ: ₹' + fmtNum(e.paidAmount),
+    '*بقایا رقم: ₹' + fmtNum(e.balanceDue) + '*',
+    'جب سہولت ہو براہِ کرم بقایا رقم ارسال فرما دیں۔ جزاک اللہ خیراً۔'
+  ];
+  var txt = encodeURIComponent(lines.join('\n'));
+  var mob = String(e.mobile || '').replace(/[^0-9]/g, '');
+  var url = mob.length === 10 ? ('https://wa.me/91' + mob + '?text=' + txt) : ('https://wa.me/?text=' + txt);
+  window.open(url, '_blank');
+}
+
+function shareReceiptImage(e, tryShare) {
+  var s = STATE.settings || {};
+  var hist = getEntryHistory(e);
+  var histRowsCount = Math.max(1, hist.length);
+  var cv = document.getElementById('receipt-canvas');
+  var W = 940;
+  var rowH = 54;
+  var H = 990 + (histRowsCount * rowH);
+  cv.width = W;
+  cv.height = H;
+  var ctx = cv.getContext('2d');
+  var uFont = '"Jameel Noori Nastaleeq", "Noto Nastaliq Urdu", serif';
+  var nFont = 'Inter, "Segoe UI", sans-serif';
+
+  // Background & double border (Green outer + Gold inner)
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#14532d';
+  ctx.lineWidth = 10;
+  ctx.strokeRect(24, 24, W - 48, H - 48);
+  ctx.strokeStyle = '#b45309';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(40, 40, W - 80, H - 80);
+
+  // Header band
+  ctx.fillStyle = '#14532d';
+  ctx.fillRect(40, 40, W - 80, 178);
+  ctx.fillStyle = '#ffffff';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 46px ' + uFont;
+  ctx.fillText(s.madrasa_name || 'مدرسہ اسلامیہ دارالعلوم (ڈیمو)', W / 2, 118);
+  ctx.font = '24px ' + uFont;
+  ctx.fillText(s.madrasa_address || '', W / 2, 184);
+
+  // Sub-banner
+  ctx.fillStyle = '#ecfdf5';
+  ctx.fillRect(40, 218, W - 80, 62);
+  ctx.strokeStyle = '#14532d';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(40, 280); ctx.lineTo(W - 40, 280); ctx.stroke();
+  ctx.fillStyle = '#14532d';
+  ctx.font = 'bold 30px ' + uFont;
+  ctx.fillText('عطیہ رسید — مکمل تفصیل و اقساط ہسٹری', W / 2, 260);
+
+  // Meta Row
+  var lastDate = hist.length > 0 ? hist[hist.length - 1].date : e.date;
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 23px ' + nFont;
+  ctx.textAlign = 'left';
+  ctx.fillText('Receipt No: ' + e.receiptNo, 68, 330);
+  ctx.textAlign = 'right';
+  ctx.fillText('Updated: ' + lastDate, W - 68, 330);
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.setLineDash([6, 5]);
+  ctx.beginPath(); ctx.moveTo(64, 348); ctx.lineTo(W - 64, 348); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Donor Info
+  var infoRows = [
+    ['اسمائے گرامی:', e.donorName],
+    ['علاقہ / پتہ:', e.area + (e.address ? '، ' + e.address : '')],
+    ['موبائل نمبر:', e.mobile || '—'],
+    ['وصول کنندہ:', e.collectorName]
+  ];
+  var y = 402;
+  for (var i = 0; i < infoRows.length; i++) {
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#475569';
+    ctx.font = 'bold 25px ' + uFont;
+    ctx.fillText(infoRows[i][0], W - 70, y);
+    ctx.fillStyle = '#0f172a';
+    ctx.font = (i === 2 ? 'bold 24px ' + nFont : 'bold 27px ' + uFont);
+    ctx.fillText(infoRows[i][1], W - 260, y);
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.beginPath(); ctx.moveTo(70, y + 14); ctx.lineTo(W - 260, y + 14); ctx.stroke();
+    y += 58;
+  }
+
+  // Installment History Table
+  y += 18;
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#14532d';
+  ctx.font = 'bold 25px ' + uFont;
+  ctx.fillText('تاریخ وار ادائیگی کی تفصیل:', W - 70, y);
+  y += 18;
+
+  var tblX = 68, tblW = W - 136;
+  var cols = [
+    { w: tblW * 0.14, lbl: 'قسط' },
+    { w: tblW * 0.30, lbl: 'تاریخ' },
+    { w: tblW * 0.28, lbl: 'رقم (₹)' },
+    { w: tblW * 0.28, lbl: 'طریقہ' }
+  ];
+  // Table header (RTL order from right)
+  ctx.fillStyle = '#ecfdf5';
+  ctx.fillRect(tblX, y, tblW, 50);
+  ctx.strokeStyle = '#14532d';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(tblX, y, tblW, 50);
+  var cx = tblX + tblW;
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#14532d';
+  ctx.font = 'bold 24px ' + uFont;
+  for (var c = 0; c < cols.length; c++) {
+    cx -= cols[c].w;
+    ctx.fillText(cols[c].lbl, cx + cols[c].w / 2, y + 34);
+    if (c < cols.length - 1) {
+      ctx.beginPath(); ctx.moveTo(cx, y); ctx.lineTo(cx, y + 50); ctx.stroke();
+    }
+  }
+  y += 50;
+
+  if (hist.length === 0) {
+    ctx.strokeRect(tblX, y, tblW, rowH);
+    ctx.fillStyle = '#991b1b';
+    ctx.font = 'bold 23px ' + uFont;
+    ctx.fillText('ابھی کوئی رقم وصول نہیں ہوئی (Pending)', W / 2, y + 36);
+    y += rowH;
+  } else {
+    for (var r = 0; r < hist.length; r++) {
+      var it = hist[r];
+      ctx.fillStyle = (r % 2 === 1) ? '#f8fafc' : '#ffffff';
+      ctx.fillRect(tblX, y, tblW, rowH);
+      ctx.strokeStyle = '#14532d';
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(tblX, y, tblW, rowH);
+      cx = tblX + tblW;
+      var vals = [String(r + 1), it.date || '—', '₹' + fmtNum(it.amount), it.mode || 'نقد'];
+      for (var k = 0; k < cols.length; k++) {
+        cx -= cols[k].w;
+        ctx.fillStyle = '#0f172a';
+        ctx.font = (k === 3 ? 'bold 23px ' + uFont : 'bold 22px ' + nFont);
+        ctx.fillText(vals[k], cx + cols[k].w / 2, y + 36);
+        if (k < cols.length - 1) {
+          ctx.beginPath(); ctx.moveTo(cx, y); ctx.lineTo(cx, y + rowH); ctx.stroke();
+        }
+      }
+      y += rowH;
+    }
+  }
+
+  // Summary Box
+  y += 30;
+  ctx.fillStyle = '#f8fafc';
+  ctx.fillRect(tblX, y, tblW, 146);
+  ctx.strokeStyle = '#14532d';
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(tblX, y, tblW, 146);
+
+  var third = tblW / 3;
+  var sumItems = [
+    { lbl: 'کل وعدہ', val: '₹' + fmtNum(e.totalAmount), col: '#0f172a' },
+    { lbl: 'کل وصول شدہ', val: '₹' + fmtNum(e.paidAmount), col: '#14532d' },
+    { lbl: 'بقایا رقم', val: '₹' + fmtNum(e.balanceDue), col: e.balanceDue > 0 ? '#b91c1c' : '#166534' }
+  ];
+  for (var si = 0; si < 3; si++) {
+    var center = tblX + tblW - (si + 0.5) * third;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#475569';
+    ctx.font = 'bold 22px ' + uFont;
+    ctx.fillText(sumItems[si].lbl, center, y + 38);
+    ctx.fillStyle = sumItems[si].col;
+    ctx.font = 'bold 31px ' + nFont;
+    ctx.fillText(sumItems[si].val, center, y + 80);
+  }
+
+  // Status strip
+  var isPaid = e.balanceDue === 0;
+  ctx.fillStyle = isPaid ? '#dcfce7' : (e.paidAmount === 0 ? '#fee2e2' : '#fef3c7');
+  ctx.fillRect(tblX + 2, y + 98, tblW - 4, 46);
+  ctx.fillStyle = isPaid ? '#166534' : (e.paidAmount === 0 ? '#991b1b' : '#92400e');
+  ctx.font = 'bold 24px ' + uFont;
+  ctx.fillText(
+    isPaid ? 'حالت: مکمل وصول (PAID IN FULL)' : (e.paidAmount === 0 ? 'حالت: بقایا (PENDING)' : 'حالت: جزوی وصول (PARTIAL)'),
+    W / 2, y + 130
+  );
+
+  // Signature line
+  y += 192;
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#334155';
+  ctx.font = 'bold 22px ' + uFont;
+  ctx.fillText('دستخط وصول کنندہ: ________', tblX, y);
+  ctx.textAlign = 'right';
+  ctx.fillText('تصدیق شدہ ڈیجیٹل رسید', W - tblX, y);
+
+  // Dua Footer
+  ctx.fillStyle = '#f0fdf4';
+  ctx.fillRect(42, H - 102, W - 84, 60);
+  ctx.strokeStyle = '#d1d5db';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(42, H - 102); ctx.lineTo(W - 42, H - 102); ctx.stroke();
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#14532d';
+  ctx.font = 'bold 24px ' + uFont;
+  ctx.fillText(s.receipt_dua || 'جزاک اللہ خیراً — اللہ تعالیٰ آپ کے مال و جان میں برکت عطا فرمائے۔', W / 2, H - 62);
+
+  cv.toBlob(function(blob) {
+    var file = new File([blob], 'Receipt_' + e.receiptNo + '.png', { type: 'image/png' });
+    if (tryShare && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: 'عطیہ رسید ' + e.receiptNo }).catch(function() {});
+    } else {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Receipt_' + e.receiptNo + '.png';
+      a.click();
+      toast('رسید امیج ڈاؤن لوڈ ہو گئی!');
+    }
+  }, 'image/png');
+}
+
+// ============================================================================
+// ENTRIES LIST, COLLECT BALANCE, REMINDER, EDIT & SOFT DELETE
+// ============================================================================
+function setListFilter(flt, btn) {
+  STATE.listFilter = flt;
+  var pills = document.querySelectorAll('#list-filter-pills .pill');
+  for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active');
+  if (btn) btn.classList.add('active');
+  renderEntriesList();
+}
+
+function renderEntriesList() {
+  var q = (val('q-search') || '').toLowerCase();
+  var areaF = val('q-area') || 'ALL';
+  var flt = STATE.listFilter;
+
+  var list = STATE.entries.filter(function(e) {
+    if (flt === 'DEL') {
+      if (e.status !== 'Deleted') return false;
+    } else {
+      if (e.status !== 'Active') return false;
+      if (flt === 'PAID' && e.balanceDue > 0) return false;
+      if (flt === 'DUE' && e.balanceDue <= 0) return false;
+    }
+    if (areaF !== 'ALL' && e.area !== areaF) return false;
+    if (q) {
+      var hay = (e.donorName + ' ' + e.area + ' ' + e.address + ' ' + e.receiptNo + ' ' + e.collectorName).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+
+  var box = document.getElementById('entries-container');
+  if (list.length === 0) {
+    box.innerHTML = '<div class="card" style="text-align:center; color:var(--muted); grid-column:1 / -1;">کوئی انٹری نہیں ملی۔</div>';
+    return;
+  }
+
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    var e = list[i];
+    var isDel = e.status === 'Deleted';
+    var cardCls = isDel ? 'is-del' : (e.balanceDue === 0 ? '' : (e.paidAmount === 0 ? 'is-pending' : 'is-partial'));
+    var bCls = isDel ? 'b-del' : (e.balanceDue === 0 ? 'b-paid' : (e.paidAmount === 0 ? 'b-pending' : 'b-partial'));
+    var bTxt = isDel ? 'ڈلیٹ شدہ' : (e.balanceDue === 0 ? 'مکمل' : (e.paidAmount === 0 ? 'بقایا' : 'جزوی'));
+
+    html += '<div class="entry-item ' + cardCls + '">' +
+      '<div class="entry-top">' +
+        '<div>' +
+          '<div class="entry-name">' + esc(e.donorName) + '</div>' +
+          '<div class="entry-meta">' + esc(e.area) + (e.address ? ' — ' + esc(e.address) : '') + '</div>' +
+          '<div class="entry-meta"><span class="num">' + esc(e.receiptNo) + '</span> | <span class="num">' + esc(e.date) + '</span> | ' + esc(e.collectorName) + '</div>' +
+        '</div>' +
+        '<span class="badge ' + bCls + '">' + bTxt + '</span>' +
+      '</div>' +
+      '<div class="entry-amts">' +
+        '<span>کل: <span class="num">₹' + fmtNum(e.totalAmount) + '</span></span>' +
+        '<span>وصول: <span class="num" style="color:#166534;">₹' + fmtNum(e.paidAmount) + '</span></span>' +
+        (e.balanceDue > 0 ? '<span>بقایا: <span class="num" style="color:#b91c1c;">₹' + fmtNum(e.balanceDue) + '</span></span>' : '') +
+      '</div>' +
+      '<div class="entry-actions">';
+
+    if (!isDel) {
+      if (e.balanceDue > 0) {
+        html += '<button class="btn btn-gold btn-sm" onclick="openCollectModal(\'' + esc(e.entryId) + '\')">وصولی درج کریں</button>';
+        html += '<button class="btn btn-wa-soft btn-sm" onclick="sendPendingReminder(\'' + esc(e.entryId) + '\')">یاد دہانی</button>';
+      }
+      html += '<button class="btn btn-wa btn-sm" onclick="openReceiptById(\'' + esc(e.entryId) + '\')">رسید</button>';
+      html += '<button class="btn btn-outline btn-sm" onclick="openEditModal(\'' + esc(e.entryId) + '\')">ترمیم</button>';
+      html += '<button class="btn btn-danger btn-sm" onclick="openDeleteModal(\'' + esc(e.entryId) + '\')">ڈلیٹ</button>';
+    } else if (STATE.user && STATE.user.role === 'Admin') {
+      html += '<button class="btn btn-primary btn-sm" onclick="doRestore(\'' + esc(e.entryId) + '\')">بحال کریں</button>';
+    }
+    html += '</div></div>';
+  }
+  box.innerHTML = html;
+}
+
+function findEntry(id) {
+  for (var i = 0; i < STATE.entries.length; i++) {
+    if (STATE.entries[i].entryId === id) return STATE.entries[i];
+  }
+  return null;
+}
+
+function openReceiptById(id) {
+  var e = findEntry(id);
+  if (e) openReceiptModal(e);
+}
+
+function openCollectModal(id) {
+  var e = findEntry(id);
+  if (!e) return;
+  var hist = getEntryHistory(e);
+  var hHtml = '';
+  if (hist.length > 0) {
+    hHtml = '<div style="background:#f8fafc; border:1px solid #d1d5db; border-radius:10px; padding:8px 10px; margin-bottom:10px; font-size:12.5px;"><b>پچھلی وصولیاں:</b>';
+    for (var i = 0; i < hist.length; i++) {
+      hHtml += '<div style="display:flex; justify-content:space-between; margin-top:3px;"><span class="num">' + esc(hist[i].date) + '</span><span class="num">₹' + fmtNum(hist[i].amount) + ' (' + esc(hist[i].mode || 'نقد') + ')</span></div>';
+    }
+    hHtml += '</div>';
+  }
+  var html =
+    '<p style="margin:0 0 8px;"><b>' + esc(e.donorName) + '</b> (<span class="num">' + esc(e.receiptNo) + '</span>) — موجودہ بقایا: <span class="num" style="color:#b91c1c;">₹' + fmtNum(e.balanceDue) + '</span></p>' +
+    hHtml +
+    '<div class="row-2">' +
+      '<div class="field"><label>ابھی کتنی رقم وصول ہوئی؟ (₹)</label><input id="col-amt" class="num-input" type="number" min="1" max="' + e.balanceDue + '" value="' + e.balanceDue + '"></div>' +
+      '<div class="field"><label>وصولی کی تاریخ</label><input id="col-date" class="num-input" type="date" value="' + todayISO() + '"></div>' +
+    '</div>' +
+    '<div class="field"><label>طریقہ ادائیگی</label><select id="col-mode"><option value="نقد">نقد</option><option value="UPI">UPI</option><option value="بینک">بینک</option></select></div>' +
+    '<button id="btn-col-go" class="btn btn-primary btn-block" onclick="submitCollect(\'' + esc(e.entryId) + '\')">وصولی محفوظ کریں</button>';
+  openModal('بقایا وصولی درج کریں', html);
+}
+
+function submitCollect(id) {
+  var amt = Number(val('col-amt'));
+  var pDate = val('col-date') || todayISO();
+  var mode = val('col-mode');
+  setBtnBusy('btn-col-go', true, 'محفوظ ہو رہا ہے...');
+  runServer('collectBalance', [STATE.token, { entryId: id, receivedNow: amt, paymentMode: mode, paymentDate: pDate }], function(res) {
+    setBtnBusy('btn-col-go', false, 'وصولی محفوظ کریں');
+    if (!res || !res.ok) return toast(res ? res.error : 'خرابی');
+    closeModal();
+    refreshData(function() {
+      toast('وصولی درج ہو گئی!');
+      openReceiptModal(res.entry);
+    });
+  });
+}
+
+function openEditModal(id) {
+  var e = findEntry(id);
+  if (!e) return;
+  var areaOpts = '';
+  for (var i = 0; i < STATE.areas.length; i++) {
+    var sel = STATE.areas[i].name === e.area ? ' selected' : '';
+    areaOpts += '<option value="' + esc(STATE.areas[i].name) + '"' + sel + '>' + esc(STATE.areas[i].name) + '</option>';
+  }
+  var html =
+    '<div class="field"><label>علاقہ</label><select id="ed-area">' + areaOpts + '</select></div>' +
+    '<div class="field"><label>اسمائے گرامی</label><input id="ed-name" value="' + esc(e.donorName) + '"></div>' +
+    '<div class="field"><label>پتہ</label><input id="ed-addr" value="' + esc(e.address) + '"></div>' +
+    '<div class="row-2">' +
+      '<div class="field"><label>موبائل</label><input id="ed-mob" class="num-input" value="' + esc(e.mobile) + '"></div>' +
+      '<div class="field"><label>تاریخ</label><input id="ed-date" class="num-input" type="date" value="' + esc(e.date) + '"></div>' +
+    '</div>' +
+    '<div class="row-2">' +
+      '<div class="field"><label>کل رقم (₹)</label><input id="ed-tot" class="num-input" type="number" value="' + e.totalAmount + '"></div>' +
+      '<div class="field"><label>وصول شدہ (₹)</label><input id="ed-paid" class="num-input" type="number" value="' + e.paidAmount + '"></div>' +
+    '</div>' +
+    '<button id="btn-ed-save" class="btn btn-primary btn-block" onclick="submitEdit(\'' + esc(e.entryId) + '\')">تبدیلی محفوظ کریں</button>';
+  openModal('انٹری میں ترمیم (' + e.receiptNo + ')', html);
+}
+
+function submitEdit(id) {
+  var p = {
+    entryId: id,
+    area: val('ed-area'),
+    donorName: val('ed-name'),
+    address: val('ed-addr'),
+    mobile: val('ed-mob'),
+    date: val('ed-date'),
+    totalAmount: Number(val('ed-tot')),
+    paidAmount: Number(val('ed-paid'))
+  };
+  setBtnBusy('btn-ed-save', true, 'محفوظ ہو رہا ہے...');
+  runServer('updateEntry', [STATE.token, p], function(res) {
+    setBtnBusy('btn-ed-save', false, 'تبدیلی محفوظ کریں');
+    if (!res || !res.ok) return toast(res ? res.error : 'خرابی');
+    closeModal();
+    refreshData();
+    toast('تبدیلی محفوظ ہو گئی (آڈٹ لاگ میں درج)');
+  });
+}
+
+function openDeleteModal(id) {
+  var e = findEntry(id);
+  if (!e) return;
+  var html =
+    '<p style="margin:0 0 10px;">کیا آپ <b>' + esc(e.donorName) + '</b> (کل: <span class="num">₹' + fmtNum(e.totalAmount) + '</span>) کو ڈلیٹ کرنا چاہتے ہیں؟</p>' +
+    '<div class="field"><label>ڈلیٹ کرنے کی وجہ (آڈٹ لاگ میں محفوظ ہوگی)</label><input id="del-rsn" placeholder="مثلاً: غلطی سے دوبارہ درج ہوا"></div>' +
+    '<button id="btn-del-go" class="btn btn-danger btn-block" onclick="submitDelete(\'' + esc(e.entryId) + '\')">جی، ڈلیٹ کریں</button>';
+  openModal('انٹری ڈلیٹ کریں', html);
+}
+
+function submitDelete(id) {
+  setBtnBusy('btn-del-go', true, 'ڈلیٹ ہو رہا ہے...');
+  runServer('softDeleteEntry', [STATE.token, id, val('del-rsn')], function(res) {
+    setBtnBusy('btn-del-go', false, 'جی، ڈلیٹ کریں');
+    if (!res || !res.ok) return toast(res ? res.error : 'خرابی');
+    closeModal();
+    refreshData();
+    toast('انٹری ڈلیٹ ہو گئی (ریکارڈ آڈٹ لاگ میں محفوظ ہے)');
+  });
+}
+
+function doRestore(id) {
+  runServer('restoreEntry', [STATE.token, id], function(res) {
+    if (!res || !res.ok) return toast(res ? res.error : 'خرابی');
+    refreshData();
+    toast('انٹری کامیابی سے بحال ہو گئی');
+  });
+}
+
+// ============================================================================
+// DASHBOARD (Area-wise & Collector-wise Summary)
+// ============================================================================
+function renderDashboard() {
+  var active = STATE.entries.filter(function(e) { return e.status === 'Active'; });
+  var tot = 0, paid = 0, bal = 0;
+  var cashAmt = 0, upiAmt = 0, bankAmt = 0;
+  var byArea = {}, byCol = {};
+
+  function addModeAmt(modeStr, amt) {
+    var m = String(modeStr || 'نقد').trim().toUpperCase();
+    var a = Number(amt) || 0;
+    if (a <= 0) return;
+    if (m.indexOf('UPI') >= 0 || m.indexOf('آن لائن') >= 0 || m.indexOf('ONLINE') >= 0) {
+      upiAmt += a;
+    } else if (m.indexOf('بینک') >= 0 || m.indexOf('BANK') >= 0) {
+      bankAmt += a;
+    } else {
+      cashAmt += a;
+    }
+  }
+
+  for (var i = 0; i < active.length; i++) {
+    var e = active[i];
+    tot += e.totalAmount;
+    paid += e.paidAmount;
+    bal += e.balanceDue;
+
+    var hist = e.paymentHistory;
+    if (hist && hist.length > 0) {
+      for (var h = 0; h < hist.length; h++) {
+        addModeAmt(hist[h].mode, hist[h].amount);
+      }
+    } else if (e.paidAmount > 0) {
+      addModeAmt(e.paymentMode, e.paidAmount);
+    }
+
+    if (!byArea[e.area]) byArea[e.area] = { cnt: 0, tot: 0, paid: 0, bal: 0 };
+    byArea[e.area].cnt++;
+    byArea[e.area].tot += e.totalAmount;
+    byArea[e.area].paid += e.paidAmount;
+    byArea[e.area].bal += e.balanceDue;
+
+    if (!byCol[e.collectorName]) byCol[e.collectorName] = { cnt: 0, tot: 0, paid: 0, bal: 0 };
+    byCol[e.collectorName].cnt++;
+    byCol[e.collectorName].tot += e.totalAmount;
+    byCol[e.collectorName].paid += e.paidAmount;
+    byCol[e.collectorName].bal += e.balanceDue;
+  }
+
+  document.getElementById('k-total').textContent = '₹' + fmtNum(tot);
+  document.getElementById('k-paid').textContent = '₹' + fmtNum(paid);
+  document.getElementById('k-bal').textContent = '₹' + fmtNum(bal);
+  document.getElementById('k-cnt').textContent = fmtNum(active.length);
+
+  var onlineTot = upiAmt + bankAmt;
+  document.getElementById('k-cash').textContent = '₹' + fmtNum(cashAmt);
+  document.getElementById('k-upi').textContent = '₹' + fmtNum(upiAmt);
+  document.getElementById('k-bank').textContent = '₹' + fmtNum(bankAmt);
+  document.getElementById('k-mode-ratio').textContent = 'نقد: ₹' + fmtNum(cashAmt) + ' | آن لائن: ₹' + fmtNum(onlineTot);
+
+  var totRowStyle = 'style="background:#f0fdf4; font-weight:700; border-top:2px solid #14532d; color:#14532d;"';
+
+  var aHtml = '<tr><th>علاقہ</th><th>تعداد</th><th>کل وعدہ (₹)</th><th>وصول (₹)</th><th>بقایا (₹)</th></tr>';
+  var aKeys = Object.keys(byArea);
+  for (var ai = 0; ai < aKeys.length; ai++) {
+    var ak = aKeys[ai], av = byArea[ak];
+    aHtml += '<tr><td>' + esc(ak) + '</td><td class="num">' + av.cnt + '</td><td class="num">' + fmtNum(av.tot) + '</td><td class="num">' + fmtNum(av.paid) + '</td><td class="num">' + fmtNum(av.bal) + '</td></tr>';
+  }
+  aHtml += '<tr ' + totRowStyle + '><td>میزان (کل)</td><td class="num">' + fmtNum(active.length) + '</td><td class="num">' + fmtNum(tot) + '</td><td class="num">' + fmtNum(paid) + '</td><td class="num">' + fmtNum(bal) + '</td></tr>';
+  document.getElementById('tbl-area-sum').innerHTML = aHtml;
+
+  var cHtml = '<tr><th>سفیر / ٹیچر</th><th>تعداد</th><th>کل وعدہ (₹)</th><th>وصول (₹)</th><th>بقایا (₹)</th></tr>';
+  var cKeys = Object.keys(byCol);
+  for (var ci = 0; ci < cKeys.length; ci++) {
+    var ck = cKeys[ci], cv = byCol[ck];
+    cHtml += '<tr><td>' + esc(ck) + '</td><td class="num">' + cv.cnt + '</td><td class="num">' + fmtNum(cv.tot) + '</td><td class="num">' + fmtNum(cv.paid) + '</td><td class="num">' + fmtNum(cv.bal) + '</td></tr>';
+  }
+  cHtml += '<tr ' + totRowStyle + '><td>میزان (کل)</td><td class="num">' + fmtNum(active.length) + '</td><td class="num">' + fmtNum(tot) + '</td><td class="num">' + fmtNum(paid) + '</td><td class="num">' + fmtNum(bal) + '</td></tr>';
+  document.getElementById('tbl-col-sum').innerHTML = cHtml;
+}
+
+// ============================================================================
+// HISAAB (DASHBOARD) DEDICATED PRINT / PDF WITH DATE FILTER & OPTIONAL DONOR LISTS
+// ============================================================================
+function normalizeDateISO(raw) {
+  var s = String(raw || '').trim();
+  if (!s) return '';
+  var m1 = s.match(/^(\\d{4})-(\\d{1,2})-(\\d{1,2})/);
+  if (m1) return m1[1] + '-' + ('0' + m1[2]).slice(-2) + '-' + ('0' + m1[3]).slice(-2);
+  var m2 = s.match(/^(\\d{1,2})[\\/\\-](\\d{1,2})[\\/\\-](\\d{4})/);
+  if (m2) return m2[3] + '-' + ('0' + m2[2]).slice(-2) + '-' + ('0' + m2[1]).slice(-2);
+  return s.slice(0, 10);
+}
+
+function getHisaabFilteredEntries(period, monthVal, fromVal, toVal) {
+  var active = STATE.entries.filter(function(e) { return e.status === 'Active'; });
+  if (period === 'ALL') return active;
+  var today = todayISO();
+  return active.filter(function(e) {
+    var d = normalizeDateISO(e.date);
+    if (!d) return false;
+    if (period === 'TODAY') return d === today;
+    if (period === 'MONTH') return monthVal ? d.indexOf(monthVal) === 0 : true;
+    if (period === 'RANGE') {
+      if (fromVal && d < fromVal) return false;
+      if (toVal && d > toVal) return false;
+      return true;
+    }
+    return true;
+  });
+}
+
+function openHisaabPrintModal() {
+  var today = todayISO();
+  var curMonth = today.slice(0, 7);
+  var active = STATE.entries.filter(function(e) { return e.status === 'Active'; });
+  var areaMap = {}, colMap = {};
+  for (var i = 0; i < active.length; i++) {
+    var e = active[i];
+    areaMap[e.area] = (areaMap[e.area] || 0) + 1;
+    colMap[e.collectorName] = (colMap[e.collectorName] || 0) + 1;
+  }
+
+  var areaOpts = '<option value="ALL">تمام علاقے (' + Object.keys(areaMap).length + ')</option>';
+  Object.keys(areaMap).forEach(function(a) {
+    areaOpts += '<option value="' + esc(a) + '">' + esc(a) + ' (' + areaMap[a] + ' ڈونرز)</option>';
+  });
+
+  var colOpts = '<option value="ALL">تمام سفراء / اساتذہ (' + Object.keys(colMap).length + ')</option>';
+  Object.keys(colMap).forEach(function(c) {
+    colOpts += '<option value="' + esc(c) + '">' + esc(c) + ' (' + colMap[c] + ' ڈونرز)</option>';
+  });
+
+  var html =
+    '<div class="field">' +
+      '<label>مدت / تاریخ کا انتخاب</label>' +
+      '<select id="hp-period" onchange="onHpPeriodChange()">' +
+        '<option value="ALL">مکمل سال (تمام حساب)</option>' +
+        '<option value="TODAY">صرف آج کا حساب (' + today + ')</option>' +
+        '<option value="MONTH">ماہانہ حساب (مہینہ منتخب کریں)</option>' +
+        '<option value="RANGE">مخصوص تاریخ (تاریخ سے تاریخ تک)</option>' +
+      '</select>' +
+    '</div>' +
+    '<div id="hp-month-wrap" class="field hidden">' +
+      '<label>مہینہ منتخب کریں</label>' +
+      '<input id="hp-month" class="num-input" type="month" value="' + curMonth + '" onchange="updateHpPreview()">' +
+    '</div>' +
+    '<div id="hp-range-wrap" class="row-2 hidden">' +
+      '<div class="field"><label>شروع تاریخ (From)</label><input id="hp-from" class="num-input" type="date" value="' + today + '" onchange="updateHpPreview()"></div>' +
+      '<div class="field"><label>آخری تاریخ (To)</label><input id="hp-to" class="num-input" type="date" value="' + today + '" onchange="updateHpPreview()"></div>' +
+    '</div>' +
+    '<div class="field">' +
+      '<label>ڈونرز (عطیہ دہندگان) کی لسٹ شامل کریں؟ (آپشنل)</label>' +
+      '<select id="hp-list-mode" onchange="onHpListModeChange()">' +
+        '<option value="SUMMARY_ONLY">صرف خلاصہ (بغیر ڈونرز لسٹ)</option>' +
+        '<option value="BY_AREA">خلاصہ + علاقہ وار ڈونرز لسٹ</option>' +
+        '<option value="BY_COLLECTOR">خلاصہ + سفیر وار ڈونرز لسٹ</option>' +
+      '</select>' +
+    '</div>' +
+    '<div id="hp-area-wrap" class="field hidden">' +
+      '<label>علاقہ منتخب کریں</label>' +
+      '<select id="hp-area-filter" onchange="updateHpPreview()">' + areaOpts + '</select>' +
+    '</div>' +
+    '<div id="hp-col-wrap" class="field hidden">' +
+      '<label>سفیر / ٹیچر منتخب کریں</label>' +
+      '<select id="hp-col-filter" onchange="updateHpPreview()">' + colOpts + '</select>' +
+    '</div>' +
+    '<div id="hp-preview-bar" class="hp-preview-bar"></div>' +
+    '<button class="btn btn-primary btn-block" onclick="generateHisaabPrint()">حساب پرنٹ / PDF کھولیں</button>' +
+    '<div style="font-size:11.5px; color:var(--muted); margin-top:8px; text-align:center;">نوٹ: پرنٹ ونڈو میں <b>Save as PDF</b> یا اپنا پرنٹر منتخب کریں۔ نیچے دستخط کی جگہ خود شامل ہوگی۔</div>';
+
+  openModal('حساب پرنٹ / PDF سیٹنگز', html);
+  updateHpPreview();
+}
+
+function onHpPeriodChange() {
+  var p = val('hp-period');
+  document.getElementById('hp-month-wrap').classList.toggle('hidden', p !== 'MONTH');
+  document.getElementById('hp-range-wrap').classList.toggle('hidden', p !== 'RANGE');
+  updateHpPreview();
+}
+
+function onHpListModeChange() {
+  var m = val('hp-list-mode');
+  document.getElementById('hp-area-wrap').classList.toggle('hidden', m !== 'BY_AREA');
+  document.getElementById('hp-col-wrap').classList.toggle('hidden', m !== 'BY_COLLECTOR');
+  updateHpPreview();
+}
+
+function updateHpPreview() {
+  var bar = document.getElementById('hp-preview-bar');
+  if (!bar) return;
+  var list = getHisaabFilteredEntries(val('hp-period'), val('hp-month'), val('hp-from'), val('hp-to'));
+  var paid = 0;
+  for (var i = 0; i < list.length; i++) paid += Number(list[i].paidAmount || 0);
+  bar.innerHTML = '<span>منتخب مدت میں: <b class="num">' + fmtNum(list.length) + '</b> انٹریاں</span>' +
+    '<span>کل وصول: <b class="num">₹' + fmtNum(paid) + '</b></span>';
+}
+
+function generateHisaabPrint() {
+  var period = val('hp-period') || 'ALL';
+  var monthVal = val('hp-month');
+  var fromVal = val('hp-from');
+  var toVal = val('hp-to');
+  var listMode = val('hp-list-mode') || 'SUMMARY_ONLY';
+  var areaFilter = val('hp-area-filter') || 'ALL';
+  var colFilter = val('hp-col-filter') || 'ALL';
+
+  var list = getHisaabFilteredEntries(period, monthVal, fromVal, toVal);
+  if (!list.length) {
+    return toast('اس منتخب مدت میں کوئی انٹری موجود نہیں ہے۔', 'err');
+  }
+
+  var periodLbl = 'مکمل سال';
+  if (period === 'TODAY') periodLbl = 'آج کا حساب (' + todayISO() + ')';
+  else if (period === 'MONTH') periodLbl = 'ماہانہ حساب (' + (monthVal || '-') + ')';
+  else if (period === 'RANGE') periodLbl = 'تاریخ ' + (fromVal || '-') + ' تا ' + (toVal || '-');
+
+  var tot = 0, paid = 0, bal = 0;
+  var cashAmt = 0, upiAmt = 0, bankAmt = 0;
+  var byArea = {}, byCol = {};
+
+  function addMode(modeStr, amt) {
+    var m = String(modeStr || 'نقد').trim().toUpperCase();
+    var a = Number(amt) || 0;
+    if (a <= 0) return;
+    if (m.indexOf('UPI') >= 0 || m.indexOf('آن لائن') >= 0 || m.indexOf('ONLINE') >= 0) upiAmt += a;
+    else if (m.indexOf('بینک') >= 0 || m.indexOf('BANK') >= 0) bankAmt += a;
+    else cashAmt += a;
+  }
+
+  for (var i = 0; i < list.length; i++) {
+    var e = list[i];
+    tot += e.totalAmount;
+    paid += e.paidAmount;
+    bal += e.balanceDue;
+
+    var hist = e.paymentHistory;
+    if (hist && hist.length > 0) {
+      for (var h = 0; h < hist.length; h++) addMode(hist[h].mode, hist[h].amount);
+    } else if (e.paidAmount > 0) {
+      addMode(e.paymentMode, e.paidAmount);
+    }
+
+    if (!byArea[e.area]) byArea[e.area] = { cnt: 0, tot: 0, paid: 0, bal: 0, items: [] };
+    byArea[e.area].cnt++;
+    byArea[e.area].tot += e.totalAmount;
+    byArea[e.area].paid += e.paidAmount;
+    byArea[e.area].bal += e.balanceDue;
+    byArea[e.area].items.push(e);
+
+    if (!byCol[e.collectorName]) byCol[e.collectorName] = { cnt: 0, tot: 0, paid: 0, bal: 0, items: [] };
+    byCol[e.collectorName].cnt++;
+    byCol[e.collectorName].tot += e.totalAmount;
+    byCol[e.collectorName].paid += e.paidAmount;
+    byCol[e.collectorName].bal += e.balanceDue;
+    byCol[e.collectorName].items.push(e);
+  }
+
+  var s = STATE.settings || {};
+  var u = STATE.user || {};
+
+  // Area Summary Table
+  var aRows = '<tr><th style="width:36%;">علاقہ</th><th>تعداد</th><th>کل وعدہ (₹)</th><th>وصول (₹)</th><th>بقایا (₹)</th></tr>';
+  Object.keys(byArea).forEach(function(ak) {
+    var av = byArea[ak];
+    aRows += '<tr><td style="text-align:right;padding-right:3mm;">' + esc(ak) + '</td><td class="num-td">' + av.cnt + '</td><td class="num-td">' + fmtNum(av.tot) + '</td><td class="num-td">' + fmtNum(av.paid) + '</td><td class="num-td">' + fmtNum(av.bal) + '</td></tr>';
+  });
+  aRows += '<tr class="tot-row"><td style="text-align:right;padding-right:3mm;">میزان (کل)</td><td class="num-td">' + fmtNum(list.length) + '</td><td class="num-td">' + fmtNum(tot) + '</td><td class="num-td">' + fmtNum(paid) + '</td><td class="num-td">' + fmtNum(bal) + '</td></tr>';
+
+  // Collector Summary Table
+  var cRows = '<tr><th style="width:36%;">سفیر / ٹیچر</th><th>تعداد</th><th>کل وعدہ (₹)</th><th>وصول (₹)</th><th>بقایا (₹)</th></tr>';
+  Object.keys(byCol).forEach(function(ck) {
+    var cv = byCol[ck];
+    cRows += '<tr><td style="text-align:right;padding-right:3mm;">' + esc(ck) + '</td><td class="num-td">' + cv.cnt + '</td><td class="num-td">' + fmtNum(cv.tot) + '</td><td class="num-td">' + fmtNum(cv.paid) + '</td><td class="num-td">' + fmtNum(cv.bal) + '</td></tr>';
+  });
+  cRows += '<tr class="tot-row"><td style="text-align:right;padding-right:3mm;">میزان (کل)</td><td class="num-td">' + fmtNum(list.length) + '</td><td class="num-td">' + fmtNum(tot) + '</td><td class="num-td">' + fmtNum(paid) + '</td><td class="num-td">' + fmtNum(bal) + '</td></tr>';
+
+  // Optional Donor Lists
+  var donorListHtml = '';
+  if (listMode === 'BY_AREA' || listMode === 'BY_COLLECTOR') {
+    var isAreaMode = (listMode === 'BY_AREA');
+    var groupObj = isAreaMode ? byArea : byCol;
+    var selectedKey = isAreaMode ? areaFilter : colFilter;
+    var groupKeys = (selectedKey && selectedKey !== 'ALL')
+      ? (groupObj[selectedKey] ? [selectedKey] : [])
+      : Object.keys(groupObj);
+
+    if (groupKeys.length) {
+      donorListHtml += '<div class="sec-hd">' + (isAreaMode ? 'علاقہ وار عطیہ دہندگان کی مکمل فہرست' : 'سفیر وار عطیہ دہندگان کی مکمل فہرست') + '</div>';
+      for (var gi = 0; gi < groupKeys.length; gi++) {
+        var gk = groupKeys[gi];
+        var gv = groupObj[gk];
+        var gRows = '<tr><th style="width:6%;">#</th><th style="width:13%;">رسید</th><th style="width:13%;">تاریخ</th><th style="width:24%;">اسمائے گرامی</th><th style="width:14%;">' + (isAreaMode ? 'سفیر' : 'علاقہ') + '</th><th style="width:10%;">وعدہ</th><th style="width:10%;">وصول</th><th style="width:10%;">بقایا</th></tr>';
+        for (var di = 0; di < gv.items.length; di++) {
+          var dItem = gv.items[di];
+          gRows += '<tr>' +
+            '<td class="num-td">' + (di + 1) + '</td>' +
+            '<td class="num-td">' + esc(dItem.receiptNo) + '</td>' +
+            '<td class="num-td">' + esc(dItem.date) + '</td>' +
+            '<td style="text-align:right;padding-right:2mm;">' + esc(dItem.donorName) + '</td>' +
+            '<td>' + esc(isAreaMode ? dItem.collectorName : dItem.area) + '</td>' +
+            '<td class="num-td">' + fmtNum(dItem.totalAmount) + '</td>' +
+            '<td class="num-td">' + fmtNum(dItem.paidAmount) + '</td>' +
+            '<td class="num-td">' + fmtNum(dItem.balanceDue) + '</td>' +
+          '</tr>';
+        }
+        gRows += '<tr class="tot-row"><td colspan="5" style="text-align:right;padding-right:2mm;">میزان — ' + esc(gk) + ' (' + gv.cnt + ' افراد)</td><td class="num-td">' + fmtNum(gv.tot) + '</td><td class="num-td">' + fmtNum(gv.paid) + '</td><td class="num-td">' + fmtNum(gv.bal) + '</td></tr>';
+        donorListHtml += '<div class="grp-box">' +
+          '<div class="grp-title">' + (isAreaMode ? 'علاقہ: ' : 'سفیر: ') + esc(gk) + ' — <span class="num-td">(' + gv.cnt + ' ڈونرز | وصول: ₹' + fmtNum(gv.paid) + ')</span></div>' +
+          '<table class="hp-tbl">' + gRows + '</table>' +
+        '</div>';
+      }
+    }
+  }
+
+  var bodyHtml =
+    '<div class="hp-wrap">' +
+      '<div class="hp-head">' +
+        '<div class="hp-inst">' + esc(s.madrasa_name || 'مدرسہ اسلامیہ دارالعلوم (ڈیمو)') + '</div>' +
+        (s.madrasa_address ? '<div class="hp-addr">' + esc(s.madrasa_address) + '</div>' : '') +
+        '<div class="hp-title">مالی حساب و خلاصہ رپورٹ (' + esc(s.current_year || '') + ')</div>' +
+        '<div class="hp-meta">' +
+          '<span><b>مدت:</b> ' + esc(periodLbl) + '</span>' +
+          '<span><b>تیار کردہ:</b> ' + esc(u.name || '') + ' (' + esc(u.role || '') + ')</span>' +
+          '<span><b>پرنٹ تاریخ:</b> <span class="num-td">' + todayISO() + '</span></span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="kpi-row">' +
+        '<div class="kpi-box"><div class="kl">کل وعدہ</div><div class="kv">₹' + fmtNum(tot) + '</div></div>' +
+        '<div class="kpi-box"><div class="kl">کل وصول شدہ</div><div class="kv">₹' + fmtNum(paid) + '</div></div>' +
+        '<div class="kpi-box"><div class="kl">کل بقایا</div><div class="kv">₹' + fmtNum(bal) + '</div></div>' +
+        '<div class="kpi-box"><div class="kl">کل عطیہ دہندگان</div><div class="kv">' + fmtNum(list.length) + '</div></div>' +
+      '</div>' +
+      '<div class="mode-row">' +
+        '<div class="mode-box"><span>نقد (Cash):</span> <b class="num-td">₹' + fmtNum(cashAmt) + '</b></div>' +
+        '<div class="mode-box"><span>UPI / آن لائن:</span> <b class="num-td">₹' + fmtNum(upiAmt) + '</b></div>' +
+        '<div class="mode-box"><span>بینک ٹرانسفر:</span> <b class="num-td">₹' + fmtNum(bankAmt) + '</b></div>' +
+      '</div>' +
+      '<div class="sec-hd">علاقہ وار خلاصہ</div>' +
+      '<table class="hp-tbl">' + aRows + '</table>' +
+      '<div class="sec-hd">سفیر / ٹیچر وار وصولی</div>' +
+      '<table class="hp-tbl">' + cRows + '</table>' +
+      donorListHtml +
+      '<div class="sig-row">' +
+        '<div class="sig-box"><div class="sig-line"></div><div class="sig-lbl">دستخط سفیر / پیش کنندہ</div><div class="sig-sub">' + esc(u.name || '') + '</div></div>' +
+        '<div class="sig-box"><div class="sig-line"></div><div class="sig-lbl">دستخط مہتمم / محاسب</div><div class="sig-sub">مہر و تصدیق مدرسہ</div></div>' +
+      '</div>' +
+    '</div>';
+
+  closeModal();
+  openHisaabPrintWindow('مالی حساب — ' + periodLbl, bodyHtml);
+}
+
+function openHisaabPrintWindow(title, bodyHtml) {
+  var win = window.open('', '_blank');
+  if (!win) return toast('براؤزر نے پاپ اپ بلاک کر دیا — Allow Pop-ups کریں', 'err');
+  var css =
+    '@page { size: A4 portrait; margin: 10mm 11mm; }' +
+    'body { margin:0; padding:0; background:#fff; color:#000; font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif; font-size:11pt; line-height:1.75; }' +
+    '.hp-wrap { width:100%; }' +
+    '.hp-head { text-align:center; border-bottom:1.5pt solid #000; padding-bottom:3mm; margin-bottom:4mm; }' +
+    '.hp-inst { font-size:18pt; font-weight:700; line-height:1.5; }' +
+    '.hp-addr { font-size:10.5pt; color:#222; }' +
+    '.hp-title { display:inline-block; margin-top:2mm; border:1pt solid #000; border-radius:4mm; padding:0.5mm 6mm; font-size:12pt; font-weight:700; }' +
+    '.hp-meta { display:flex; justify-content:space-between; flex-wrap:wrap; gap:3mm; margin-top:3mm; font-size:10pt; border-top:0.5pt dashed #666; padding-top:2mm; }' +
+    '.kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:2.5mm; margin-bottom:3mm; }' +
+    '.kpi-box { border:1pt solid #000; border-radius:2mm; padding:2mm; text-align:center; }' +
+    '.kpi-box .kl { font-size:9.5pt; color:#222; }' +
+    '.kpi-box .kv { font-family:Inter,sans-serif; font-size:12.5pt; font-weight:700; direction:ltr; }' +
+    '.mode-row { display:grid; grid-template-columns:repeat(3,1fr); gap:2.5mm; margin-bottom:4mm; }' +
+    '.mode-box { border:0.8pt solid #444; background:#f7f7f7; border-radius:2mm; padding:1.5mm 2.5mm; text-align:center; font-size:10pt; }' +
+    '.sec-hd { font-size:12.5pt; font-weight:700; margin:4mm 0 1.5mm; border-right:3pt solid #000; padding-right:2.5mm; }' +
+    '.hp-tbl { width:100%; border-collapse:collapse; border:1pt solid #000; margin-bottom:4mm; font-size:10pt; }' +
+    '.hp-tbl th, .hp-tbl td { border:0.6pt solid #000; padding:1.2mm 1.5mm; text-align:center; vertical-align:middle; }' +
+    '.hp-tbl th { background:#efefef; font-weight:700; }' +
+    '.hp-tbl tr.tot-row td { background:#e8e8e8; font-weight:700; border-top:1.2pt solid #000; }' +
+    '.grp-box { margin-bottom:4mm; page-break-inside:avoid; }' +
+    '.grp-title { font-size:11pt; font-weight:700; background:#f0f0f0; border:0.8pt solid #000; border-bottom:none; padding:1mm 2.5mm; }' +
+    '.num-td { font-family:Inter,sans-serif; font-weight:700; font-size:9.5pt; direction:ltr; unicode-bidi:isolate; }' +
+    '.sig-row { display:flex; justify-content:space-between; gap:15mm; margin-top:14mm; page-break-inside:avoid; }' +
+    '.sig-box { flex:1; text-align:center; }' +
+    '.sig-line { border-bottom:1pt solid #000; height:12mm; margin-bottom:1.5mm; }' +
+    '.sig-lbl { font-size:11pt; font-weight:700; }' +
+    '.sig-sub { font-size:9.5pt; color:#333; }' +
+    '@media print { .no-print { display:none !important; } }';
+
+  var LT = String.fromCharCode(60);
+  win.document.write(
+    LT + '!DOCTYPE html>' + LT + 'html lang="ur" dir="rtl">' + LT + 'head>' +
+    LT + 'meta charset="utf-8">' + LT + 'title>' + esc(title) + LT + '/title>' +
+    LT + 'link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">' +
+    LT + 'style>' + css + LT + '/style>' + LT + '/head>' + LT + 'body>' + bodyHtml +
+    LT + 'script>window.onload=function(){ setTimeout(function(){ window.print(); }, 600); };' + LT + '/script>' +
+    LT + '/body>' + LT + '/html>'
+  );
+  win.document.close();
+}
+
+// ============================================================================
+// AUDIT LOG WITH BEFORE / AFTER POPUP (Admin Only)
+// ============================================================================
+function renderAuditLog() {
+  var box = document.getElementById('audit-container');
+  if (!STATE.auditLogs.length) {
+    box.innerHTML = '<div class="card" style="text-align:center; color:var(--muted); grid-column:1 / -1;">کوئی لاگ موجود نہیں۔</div>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < STATE.auditLogs.length; i++) {
+    var a = STATE.auditLogs[i];
+    var bCls = a.action === 'SOFT_DELETE' ? 'b-pending' : (a.action === 'EDIT' || a.action === 'COLLECT' ? 'b-partial' : 'b-paid');
+    var cardCls = a.action === 'SOFT_DELETE' ? 'is-pending' : (a.action === 'EDIT' || a.action === 'COLLECT' ? 'is-partial' : '');
+    html += '<div class="entry-item ' + cardCls + '">' +
+      '<div class="entry-top">' +
+        '<div><b>' + esc(a.doneBy) + '</b> <span style="font-size:11.5px;color:var(--muted);">(' + esc(a.role) + ')</span></div>' +
+        '<span class="badge ' + bCls + '">' + esc(a.action) + '</span>' +
+      '</div>' +
+      '<div class="entry-meta"><span class="num">' + esc(a.timestamp) + '</span>' + (a.receiptNo ? ' | <span class="num">' + esc(a.receiptNo) + '</span>' : '') + '</div>' +
+      '<div style="font-size:13.5px; margin:6px 0;">' + esc(a.summary) + '</div>' +
+      '<button class="btn btn-outline btn-sm" onclick="openAuditDetail(' + i + ')">تفصیلات (پہلے / بعد)</button>' +
+    '</div>';
+  }
+  box.innerHTML = html;
+}
+
+function openAuditDetail(idx) {
+  var a = STATE.auditLogs[idx];
+  if (!a) return;
+  function pretty(raw) {
+    if (!raw) return '<div style="color:var(--muted);">—</div>';
+    try {
+      var o = JSON.parse(raw);
+      var out = '';
+      if (o.donorName) out += '<div><b>نام:</b> ' + esc(o.donorName) + '</div>';
+      if (o.area) out += '<div><b>علاقہ:</b> ' + esc(o.area) + '</div>';
+      if (o.totalAmount !== undefined) out += '<div><b>کل رقم:</b> <span class="num">₹' + fmtNum(o.totalAmount) + '</span></div>';
+      if (o.paidAmount !== undefined) out += '<div><b>وصول شدہ:</b> <span class="num">₹' + fmtNum(o.paidAmount) + '</span></div>';
+      if (o.balanceDue !== undefined) out += '<div><b>بقایا:</b> <span class="num">₹' + fmtNum(o.balanceDue) + '</span></div>';
+      if (o.status) out += '<div><b>اسٹیٹس:</b> ' + esc(o.status) + '</div>';
+      return out || '<pre style="font-size:11px;direction:ltr;white-space:pre-wrap;">' + esc(raw) + '</pre>';
+    } catch (e) {
+      return '<div style="font-size:12px;">' + esc(raw) + '</div>';
+    }
+  }
+  var html =
+    '<div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">' + esc(a.doneBy) + ' | <span class="num">' + esc(a.timestamp) + '</span></div>' +
+    '<div class="row-2">' +
+      '<div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:10px;"><b style="color:#991b1b;">پہلے (Before)</b>' + pretty(a.oldData) + '</div>' +
+      '<div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:10px;"><b style="color:#166534;">بعد میں (After)</b>' + pretty(a.newData) + '</div>' +
+    '</div>';
+  openModal('آڈٹ تفصیلات — ' + a.action, html);
+}
+
+// ============================================================================
+// ADMIN STAFF & SETTINGS
+// ============================================================================
+function getAreaActiveCounts() {
+  var counts = {};
+  for (var e = 0; e < STATE.entries.length; e++) {
+    if (STATE.entries[e].status === 'Active') {
+      var an = STATE.entries[e].area;
+      counts[an] = (counts[an] || 0) + 1;
+    }
+  }
+  return counts;
+}
+
+function buildAreaDropdownWidgetHtml(prefix, selectedId) {
+  var counts = getAreaActiveCounts();
+  if (!STATE.areas || !STATE.areas.length) {
+    return '<div style="color:var(--muted); font-size:13px;">کوئی علاقہ موجود نہیں۔ نیا علاقہ شامل کریں۔</div>';
+  }
+  var opts = '<option value="">-- علاقہ منتخب کریں (کل ' + STATE.areas.length + ' علاقے) --</option>';
+  for (var i = 0; i < STATE.areas.length; i++) {
+    var ar = STATE.areas[i];
+    var cnt = counts[ar.name] || 0;
+    var sel = (selectedId && selectedId === ar.areaId) ? ' selected' : '';
+    opts += '<option value="' + esc(ar.areaId) + '"' + sel + '>' + esc(ar.name) + ' (' + cnt + ' انٹریاں)</option>';
+  }
+  return '<div class="field" style="margin-bottom:6px;">' +
+    '<select id="' + prefix + '-area-select" onchange="renderSelectedAreaActions(\'' + prefix + '\')">' + opts + '</select>' +
+  '</div>' +
+  '<div id="' + prefix + '-area-action-box"></div>';
+}
+
+function renderSelectedAreaActions(prefix) {
+  var selEl = document.getElementById(prefix + '-area-select');
+  var box = document.getElementById(prefix + '-area-action-box');
+  if (!selEl || !box) return;
+  var areaId = selEl.value;
+  if (!areaId) {
+    box.innerHTML = '';
+    return;
+  }
+  var ar = null;
+  for (var i = 0; i < STATE.areas.length; i++) {
+    if (STATE.areas[i].areaId === areaId) { ar = STATE.areas[i]; break; }
+  }
+  if (!ar) { box.innerHTML = ''; return; }
+  var counts = getAreaActiveCounts();
+  var cnt = counts[ar.name] || 0;
+
+  var delBtnHtml = '';
+  var lockNoteHtml = '';
+  if (cnt > 0) {
+    delBtnHtml = '<button type="button" class="btn btn-sm" disabled style="background:#e2e8f0; color:#64748b; border:1px solid #cbd5e1;">ڈیلیٹ مقفل</button>';
+    lockNoteHtml = '<div class="area-lock-note">اس علاقے میں <span class="num">' + cnt + '</span> فعال انٹریاں موجود ہیں — گمشدگی سے بچاؤ کے لیے صرف <b>ایڈٹ (نام تبدیل)</b> کھلا ہے، ڈیلیٹ نہیں۔</div>';
+  } else {
+    delBtnHtml = '<button type="button" class="btn btn-danger btn-sm" onclick="openAreaDeleteModal(\'' + esc(ar.areaId) + '\')">ڈیلیٹ کریں</button>';
+  }
+
+  box.innerHTML =
+    '<div class="area-action-box">' +
+      '<div class="area-action-head">' +
+        '<div><b>' + esc(ar.name) + '</b></div>' +
+        '<span class="badge ' + (cnt > 0 ? 'b-paid' : 'b-del') + '"><span class="num">' + cnt + '</span> انٹریاں</span>' +
+      '</div>' +
+      '<div class="area-action-btns">' +
+        '<button type="button" class="btn btn-outline btn-sm" onclick="openAreaEditModal(\'' + esc(ar.areaId) + '\')">ایڈٹ (نام تبدیل کریں)</button>' +
+        delBtnHtml +
+      '</div>' +
+      lockNoteHtml +
+    '</div>';
+}
+
+function renderAreasAdmin() {
+  var aBox = document.getElementById('areas-admin-container');
+  if (!aBox) return;
+  var prevSel = '';
+  var prevEl = document.getElementById('adm-area-select');
+  if (prevEl) prevSel = prevEl.value;
+  aBox.innerHTML = buildAreaDropdownWidgetHtml('adm', prevSel);
+  if (prevSel) renderSelectedAreaActions('adm');
+}
+
+function openAreaManagerModal() {
+  var curName = val('f-area');
+  var preId = '';
+  for (var i = 0; i < STATE.areas.length; i++) {
+    if (STATE.areas[i].name === curName) { preId = STATE.areas[i].areaId; break; }
+  }
+  var html =
+    '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">' +
+      '<span style="font-size:12.5px; color:var(--muted);">علاقہ منتخب کریں یا نیا شامل کریں</span>' +
+      '<button type="button" class="btn btn-primary btn-sm" onclick="openAreaAddModal()">+ نیا علاقہ</button>' +
+    '</div>' +
+    buildAreaDropdownWidgetHtml('pop', preId);
+  openModal('علاقہ جات مینجمنٹ (Add / Edit / Delete)', html);
+  if (preId) renderSelectedAreaActions('pop');
+}
+
+function openAreaAddModal() {
+  var html =
+    '<div class="field"><label>نیا علاقہ کا نام</label><input id="ar-new-name" placeholder="مثال: اٹوا بازار"></div>' +
+    '<button id="btn-area-add-save" class="btn btn-primary btn-block" onclick="submitAreaAdd()">علاقہ محفوظ کریں</button>';
+  openModal('نیا علاقہ شامل کریں', html);
+}
+
+function submitAreaAdd() {
+  var nm = (document.getElementById('ar-new-name').value || '').trim();
+  if (!nm) return toast('علاقہ کا نام درج کریں', 'err');
+  setBtnBusy('btn-area-add-save', true, 'محفوظ ہو رہا ہے...');
+  runServer('addArea', [STATE.token, nm], function(res) {
+    setBtnBusy('btn-area-add-save', false, 'علاقہ محفوظ کریں');
+    if (!res || !res.ok) return toast((res && res.error) || 'محفوظ نہیں ہو سکا', 'err');
+    STATE.areas = res.areas || STATE.areas;
+    populateAreaDropdowns();
+    renderAreasAdmin();
+    var fArea = document.getElementById('f-area');
+    if (fArea) fArea.value = nm;
+    closeModal();
+    toast(res.added ? 'نیا علاقہ شامل ہو گیا!' : 'یہ علاقہ پہلے سے موجود ہے', 'ok');
+  });
+}
+
+function openAreaEditModal(areaId) {
+  var ar = null;
+  for (var i = 0; i < STATE.areas.length; i++) {
+    if (STATE.areas[i].areaId === areaId) { ar = STATE.areas[i]; break; }
+  }
+  if (!ar) return;
+  var html =
+    '<div style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">موجودہ نام: <b>' + esc(ar.name) + '</b></div>' +
+    '<div class="field"><label>علاقہ کا نیا صحیح نام</label><input id="ar-edit-name" value="' + esc(ar.name) + '"></div>' +
+    '<div style="font-size:12px; color:#166534; background:#f0fdf4; border:1px solid #bbf7d0; padding:8px 10px; border-radius:8px; margin-bottom:12px;">' +
+      'سیو کرنے پر اس علاقے کی پرانی تمام رسیدوں / انٹریوں میں بھی نیا نام خود بخود اپڈیٹ ہو جائے گا۔' +
+    '</div>' +
+    '<button id="btn-area-edit-save" class="btn btn-primary btn-block" onclick="submitAreaEdit(\'' + esc(ar.areaId) + '\')">نام تبدیل کریں</button>';
+  openModal('علاقہ ایڈٹ کریں', html);
+}
+
+function submitAreaEdit(areaId) {
+  var nm = (document.getElementById('ar-edit-name').value || '').trim();
+  if (!nm) return toast('علاقہ کا نیا نام درج کریں', 'err');
+  setBtnBusy('btn-area-edit-save', true, 'اپڈیٹ ہو رہا ہے...');
+  runServer('updateArea', [STATE.token, areaId, nm], function(res) {
+    setBtnBusy('btn-area-edit-save', false, 'نام تبدیل کریں');
+    if (!res || !res.ok) return toast((res && res.error) || 'اپڈیٹ نہیں ہو سکا', 'err');
+    closeModal();
+    toast('علاقہ اپڈیٹ ہو گیا!' + (res.updatedEntries ? ' (' + res.updatedEntries + ' انٹریاں تبدیل)' : ''), 'ok');
+    refreshData();
+  });
+}
+
+function openAreaDeleteModal(areaId) {
+  var ar = null;
+  for (var i = 0; i < STATE.areas.length; i++) {
+    if (STATE.areas[i].areaId === areaId) { ar = STATE.areas[i]; break; }
+  }
+  if (!ar) return;
+  var counts = getAreaActiveCounts();
+  var cnt = counts[ar.name] || 0;
+  if (cnt > 0) {
+    return toast('اس علاقے میں ' + cnt + ' انٹریاں ہیں — ڈیلیٹ نہیں ہو سکتا، صرف ایڈٹ کریں۔', 'err');
+  }
+  var html =
+    '<div style="font-size:14px; margin-bottom:12px;">کیا آپ واقعی علاقہ <b>"' + esc(ar.name) + '"</b> کو ڈیلیٹ کرنا چاہتے ہیں؟</div>' +
+    '<div style="font-size:12px; color:#991b1b; background:#fef2f2; border:1px solid #fecaca; padding:8px 10px; border-radius:8px; margin-bottom:14px;">' +
+      'اس علاقے میں فی الحال 0 انٹریاں ہیں۔ حذف کرنے کا ریکارڈ آڈٹ لاگ میں محفوظ ہو جائے گا۔' +
+    '</div>' +
+    '<div style="display:flex; gap:8px;">' +
+      '<button id="btn-area-del-go" class="btn btn-danger" style="flex:1;" onclick="submitAreaDelete(\'' + esc(ar.areaId) + '\')">ہاں، ڈیلیٹ کریں</button>' +
+      '<button type="button" class="btn btn-outline" style="flex:1;" onclick="closeModal()">منسوخ</button>' +
+    '</div>';
+  openModal('علاقہ ڈیلیٹ تصدیق', html);
+}
+
+function submitAreaDelete(areaId) {
+  setBtnBusy('btn-area-del-go', true, 'حذف ہو رہا ہے...');
+  runServer('deleteArea', [STATE.token, areaId], function(res) {
+    setBtnBusy('btn-area-del-go', false, 'ہاں، ڈیلیٹ کریں');
+    if (!res || !res.ok) return toast((res && res.error) || 'ڈیلیٹ نہیں ہو سکا', 'err');
+    closeModal();
+    toast('علاقہ کامیابی سے ڈیلیٹ ہو گیا!', 'ok');
+    refreshData();
+  });
+}
+
+function confirmDeleteArea(areaId) {
+  openAreaDeleteModal(areaId);
+}
+
+function renderAdminPanel() {
+  renderAreasAdmin();
+  var uBox = document.getElementById('users-container');
+  var html = '';
+  for (var i = 0; i < STATE.users.length; i++) {
+    var u = STATE.users[i];
+    html += '<div class="entry-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+      '<div><b>' + esc(u.name) + '</b> <span class="badge ' + (u.active === 'Yes' ? 'b-paid' : 'b-del') + '">' + esc(u.role) + '</span>' +
+      '<div class="entry-meta num">' + esc(u.mobile) + '</div></div>' +
+      '<button class="btn btn-outline btn-sm" onclick="openUserModal(\'' + esc(u.userId) + '\')">ترمیم</button>' +
+    '</div>';
+  }
+  uBox.innerHTML = html || '<div style="color:var(--muted);">کوئی یوزر نہیں۔</div>';
+
+  var s = STATE.settings || {};
+  document.getElementById('st-mname').value = s.madrasa_name || '';
+  document.getElementById('st-maddr').value = s.madrasa_address || '';
+  document.getElementById('st-rtitle').value = s.rudad_title || '';
+  document.getElementById('st-yr').value = s.current_year || '';
+  document.getElementById('st-hyr').value = s.hijri_year_line || '';
+  document.getElementById('st-cfoot').value = s.cover_footer || '';
+  document.getElementById('st-wmsg').value = s.welcome_message || '';
+  document.getElementById('st-dua').value = s.receipt_dua || '';
+  document.getElementById('st-logo').value = s.logo_url || '';
+}
+
+function openUserModal(userId) {
+  var u = null;
+  if (userId) {
+    for (var i = 0; i < STATE.users.length; i++) if (STATE.users[i].userId === userId) u = STATE.users[i];
+  }
+  var html =
+    '<div class="field"><label>نام *</label><input id="um-name" value="' + esc(u ? u.name : '') + '"></div>' +
+    '<div class="field"><label>موبائل نمبر (10 ہندسے) *</label><input id="um-mob" class="num-input" maxlength="10" value="' + esc(u ? u.mobile : '') + '"></div>' +
+    '<div class="row-2">' +
+      '<div class="field"><label>عہدہ (Role)</label><select id="um-role">' +
+        '<option value="Teacher"' + (!u || u.role === 'Teacher' ? ' selected' : '') + '>Teacher (سفیر / ٹیچر)</option>' +
+        '<option value="Admin"' + (u && u.role === 'Admin' ? ' selected' : '') + '>Admin (پرنسپل — زیادہ سے زیادہ 2)</option>' +
+      '</select></div>' +
+      '<div class="field"><label>اسٹیٹس</label><select id="um-act">' +
+        '<option value="Yes"' + (!u || u.active === 'Yes' ? ' selected' : '') + '>فعال (Active)</option>' +
+        '<option value="No"' + (u && u.active === 'No' ? ' selected' : '') + '>غیر فعال (Disabled)</option>' +
+      '</select></div>' +
+    '</div>' +
+    '<div class="field"><label>' + (u ? 'نیا پن (اگر بدلنا ہو، ورنہ خالی چھوڑیں)' : 'لاگ ان پن (کم از کم 4 ہندسے) *') + '</label><input id="um-pin" class="num-input" type="password" inputmode="numeric"></div>' +
+    '<button id="btn-um-save" class="btn btn-primary btn-block" onclick="submitUserSave(\'' + esc(userId || '') + '\')">محفوظ کریں</button>';
+  openModal(u ? 'یوزر میں ترمیم' : 'نیا ٹیچر / ایڈمن شامل کریں', html);
+}
+
+function submitUserSave(userId) {
+  var p = {
+    userId: userId,
+    name: val('um-name'),
+    mobile: val('um-mob'),
+    role: val('um-role'),
+    active: val('um-act'),
+    pin: val('um-pin')
+  };
+  setBtnBusy('btn-um-save', true, 'محفوظ ہو رہا ہے...');
+  runServer('saveUser', [STATE.token, p], function(res) {
+    setBtnBusy('btn-um-save', false, 'محفوظ کریں');
+    if (!res || !res.ok) return toast(res ? res.error : 'خرابی');
+    closeModal();
+    refreshData();
+    toast('یوزر محفوظ ہو گیا');
+  });
+}
+
+function submitSettings() {
+  var p = {
+    madrasa_name: val('st-mname'),
+    madrasa_address: val('st-maddr'),
+    rudad_title: val('st-rtitle'),
+    current_year: val('st-yr'),
+    hijri_year_line: val('st-hyr'),
+    cover_footer: val('st-cfoot'),
+    welcome_message: val('st-wmsg'),
+    receipt_dua: val('st-dua'),
+    logo_url: val('st-logo')
+  };
+  runServer('saveSettings', [STATE.token, p], function(res) {
+    if (!res || !res.ok) return toast(res ? res.error : 'خرابی');
+    STATE.settings = res.settings;
+    applyHomeWelcome();
+    toast('سیٹنگز محفوظ ہو گئیں');
+  });
+}
+
+// ============================================================================
+// CLASSIC B&W CONTINUOUS PRINT ENGINE (Direct A4 + A4 Foldable Booklet)
+// ============================================================================
+function getPrintableStream() {
+  var flt = val('pr-filter');
+  var amtMode = val('pr-amt-mode');
+  var areaOrder = {};
+  for (var i = 0; i < STATE.areas.length; i++) areaOrder[STATE.areas[i].name] = STATE.areas[i].order;
+
+  var list = STATE.entries.filter(function(e) {
+    if (e.status !== 'Active') return false;
+    if (flt === 'PAID_ONLY' && e.paidAmount <= 0) return false;
+    return true;
+  });
+
+  list.sort(function(a, b) {
+    var oa = areaOrder[a.area] || 999, ob = areaOrder[b.area] || 999;
+    if (oa !== ob) return oa - ob;
+    return String(a.receiptNo).localeCompare(String(b.receiptNo));
+  });
+
+  var stream = [];
+  var lastArea = '';
+  for (var j = 0; j < list.length; j++) {
+    var e = list[j];
+    if (e.area !== lastArea) {
+      stream.push({ type: 'area', title: e.area });
+      lastArea = e.area;
+    }
+    var amtVal = amtMode === 'TOTAL' ? e.totalAmount : e.paidAmount;
+    stream.push({
+      type: 'row',
+      name: e.donorName,
+      addr: e.address || '—',
+      amt: fmtNum(amtVal),
+      totalNum: e.totalAmount,
+      paidNum: e.paidAmount,
+      balNum: e.balanceDue
+    });
+  }
+  return stream;
+}
+
+function buildCoverPageHtml() {
+  var s = STATE.settings || {};
+  return '<div class="cover-box">' +
+    '<p class="ck">بسم اللہ الرحمٰن الرحیم</p>' +
+    '<h1 class="ct">' + esc(s.rudad_title || 'سالانہ رودادِ عطیات') + '</h1>' +
+    '<p class="cy num">' + esc(s.hijri_year_line || '1447-48ھ مطابق 2025-26ء') + '</p>' +
+    '<div class="cinst">' + esc(s.madrasa_name || 'مدرسہ اسلامیہ دارالعلوم (ڈیمو)') + '</div>' +
+    '<p class="caddr">' + esc(s.madrasa_address || '') + '</p>' +
+    '<div class="cfoot">' + esc(s.cover_footer || '') + '</div>' +
+  '</div>';
+}
+
+function renderStreamTableHtml(items, pageNum, isA4Full) {
+  var amtMode = val('pr-amt-mode');
+  var isFull = amtMode === 'FULL';
+  var rows = '';
+  if (isFull && isA4Full) {
+    rows = '<tr><th style="width:34%">اسمائے گرامی</th><th style="width:27%">پتہ</th><th style="width:13%">کل</th><th style="width:13%">وصول</th><th style="width:13%">بقایا</th></tr>';
+  } else if (isFull) {
+    rows = '<tr><th style="width:40%">اسمائے گرامی</th><th style="width:30%">پتہ</th><th style="width:30%">رقم (تفصیل)</th></tr>';
+  } else {
+    rows = '<tr><th style="width:45%">اسمائے گرامی</th><th style="width:37%">پتہ</th><th style="width:18%">رقم</th></tr>';
+  }
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i];
+    if (it.type === 'area') {
+      rows += '<tr class="area-hd"><td colspan="' + (isFull && isA4Full ? 5 : 3) + '">' + esc(it.title) + '</td></tr>';
+    } else if (isFull && isA4Full) {
+      rows += '<tr><td>' + esc(it.name) + '</td><td>' + esc(it.addr) + '</td><td class="num-td">' + fmtNum(it.totalNum) + '</td><td class="num-td">' + fmtNum(it.paidNum) + '</td><td class="num-td">' + fmtNum(it.balNum) + '</td></tr>';
+    } else if (isFull) {
+      if (it.balNum > 0) {
+        rows += '<tr><td>' + esc(it.name) + '</td><td>' + esc(it.addr) + '</td><td class="num-td"><div>' + fmtNum(it.paidNum) + '</div><div style="font-size:7pt;font-weight:400;">کل: ' + fmtNum(it.totalNum) + ' | بقایا: ' + fmtNum(it.balNum) + '</div></td></tr>';
+      } else {
+        rows += '<tr><td>' + esc(it.name) + '</td><td>' + esc(it.addr) + '</td><td class="num-td">' + fmtNum(it.paidNum) + '</td></tr>';
+      }
+    } else {
+      rows += '<tr><td>' + esc(it.name) + '</td><td>' + esc(it.addr) + '</td><td class="num-td">' + esc(it.amt) + '</td></tr>';
+    }
+  }
+  return '<div class="pg-inner"><table class="bw-tbl">' + rows + '</table><div class="pg-no">' + pageNum + '</div></div>';
+}
+
+function printDirectA4() {
+  var stream = getPrintableStream();
+  if (!stream.length) return toast('پرنٹ کے لیے کوئی انٹری موجود نہیں');
+  var rpp = 24;
+  var pagesHtml = '<div class="a4-page">' + buildCoverPageHtml() + '</div>';
+  for (var i = 0, pno = 1; i < stream.length; i += rpp, pno++) {
+    pagesHtml += '<div class="a4-page">' + renderStreamTableHtml(stream.slice(i, i + rpp), pno, true) + '</div>';
+  }
+  openPrintWindow('عام A4 پرنٹ — رودادِ عطیات', pagesHtml, false);
+}
+
+function printBookletSide(sideNum) {
+  var stream = getPrintableStream();
+  if (!stream.length) return toast('پرنٹ کے لیے کوئی انٹری موجود نہیں');
+  var rpp = Math.max(10, Math.min(24, Number(val('pr-rpp')) || 16));
+
+  var a5Pages = [buildCoverPageHtml()];
+  for (var i = 0, pno = 1; i < stream.length; i += rpp, pno++) {
+    a5Pages.push(renderStreamTableHtml(stream.slice(i, i + rpp), pno, false));
+  }
+  while (a5Pages.length % 4 !== 0) {
+    a5Pages.push('<div class="pg-inner"></div>');
+  }
+
+  var N = a5Pages.length;
+  var sheets = N / 4;
+  var sheetsHtml = '';
+
+  for (var k = 1; k <= sheets; k++) {
+    var leftIdx = (sideNum === 1) ? (2 * k - 1) : (N - (2 * k - 1));
+    var rightIdx = (sideNum === 1) ? (N - (2 * k - 2)) : (2 * k);
+    sheetsHtml += '<div class="a4-sheet">' +
+      '<div class="a5-half">' + a5Pages[leftIdx - 1] + '</div>' +
+      '<div class="a5-half">' + a5Pages[rightIdx - 1] + '</div>' +
+      '<div class="sheet-lbl">Sheet ' + k + '/' + sheets + ' - SIDE ' + sideNum + (sideNum === 1 ? ' (FRONT)' : ' (BACK)') + '</div>' +
+    '</div>';
+  }
+  openPrintWindow('A4 بکلیٹ — Side ' + sideNum, sheetsHtml, true);
+}
+
+function openPrintWindow(title, bodyHtml, isLandscapeBooklet) {
+  var win = window.open('', '_blank');
+  if (!win) return toast('براؤزر نے پاپ اپ بلاک کر دیا — Allow Pop-ups کریں');
+  var css =
+    '@page { size: ' + (isLandscapeBooklet ? 'A4 landscape' : 'A4 portrait') + '; margin: 0; }' +
+    'body { margin:0; padding:0; background:#fff; color:#000; font-family:"Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif; }' +
+    '.a4-page { width:210mm; min-height:296mm; padding:10mm 12mm; box-sizing:border-box; page-break-after:always; }' +
+    '.a4-sheet { position:relative; width:297mm; height:209.5mm; display:flex; direction:ltr; page-break-after:always; box-sizing:border-box; }' +
+    '.a5-half { width:148.5mm; height:209.5mm; padding:6mm 7mm; box-sizing:border-box; direction:rtl; overflow:hidden; }' +
+    '.sheet-lbl { position:absolute; bottom:1.5mm; left:0; right:0; text-align:center; font:6pt Inter,sans-serif; color:#777; }' +
+    '.cover-box { border:2pt solid #000; outline:0.8pt solid #000; outline-offset:-4pt; height:100%; padding:14mm 8mm; box-sizing:border-box; text-align:center; display:flex; flex-direction:column; gap:7mm; }' +
+    '.ck { font-size:12pt; font-weight:700; margin:0; } .ct { font-size:24pt; margin:0; } .cy { font-size:13pt; font-weight:700; margin:0; font-family:Inter,sans-serif; }' +
+    '.cinst { border:1.5pt solid #000; border-radius:6mm; padding:3mm 8mm; font-size:17pt; font-weight:700; margin:0 auto; }' +
+    '.caddr { font-size:11pt; font-weight:700; margin:0; } .cfoot { margin-top:auto; border-top:1pt solid #000; padding-top:4mm; font-size:12pt; font-weight:700; }' +
+    '.bw-tbl { width:100%; border-collapse:collapse; border:1.1pt solid #000; table-layout:fixed; font-size:10.5pt; line-height:1.75; }' +
+    '.bw-tbl th, .bw-tbl td { border:0.65pt solid #000; text-align:center; padding:1.4mm 1.5mm; vertical-align:middle; }' +
+    '.bw-tbl tr.area-hd td { font-size:12.5pt; font-weight:700; border-top:1.1pt solid #000; border-bottom:1.1pt solid #000; padding:1.8mm; }' +
+    '.num-td { font-family:Inter,sans-serif; font-weight:700; font-size:10pt; direction:ltr; }' +
+    '.pg-no { text-align:center; font-family:Inter,sans-serif; font-size:8.5pt; margin-top:2mm; }';
+
+  var LT = String.fromCharCode(60);
+  win.document.write(
+    LT + '!DOCTYPE html>' + LT + 'html lang="ur" dir="rtl">' + LT + 'head>' +
+    LT + 'meta charset="utf-8">' + LT + 'title>' + esc(title) + LT + '/title>' +
+    LT + 'link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">' +
+    LT + 'style>' + css + LT + '/style>' + LT + '/head>' + LT + 'body>' + bodyHtml +
+    LT + 'script>window.onload=function(){ setTimeout(function(){ window.print(); }, 600); };' + LT + '/script>' +
+    LT + '/body>' + LT + '/html>'
+  );
+  win.document.close();
+}
+
+// ============================================================================
+// UTILITIES
+// ============================================================================
+function runServer(fnName, args, onOk, onErr) {
+  setTimeout(function() {
+    try {
+      var res = demoHandleServer(fnName, args || []);
+      if (onOk) onOk(res);
+    } catch (e) {
+      if (onErr) onErr(e);
+      else toast((e && e.message) || 'ڈیمو خرابی', 'err');
+    }
+  }, 120);
+}
+
+function demoHandleServer(fnName, args) {
+  var db = demoLoadDB();
+  var u = demoCurrentUser(db);
+
+  function addAudit(action, receiptNo, summary, oldObj, newObj) {
+    var nowStr = todayISO() + ' ' + new Date().toTimeString().slice(0, 5);
+    db.auditLogs.unshift({
+      timestamp: nowStr,
+      action: action,
+      doneBy: u.name,
+      role: u.role,
+      receiptNo: receiptNo || '',
+      summary: summary || '',
+      oldData: oldObj ? JSON.stringify(oldObj) : '',
+      newData: newObj ? JSON.stringify(newObj) : ''
+    });
+  }
+
+  if (fnName === 'getAppData') {
+    var visibleEntries = (u.role === 'Admin')
+      ? db.entries
+      : db.entries.filter(function(e) { return e.collectorId === u.userId || e.collectorName === u.name; });
+    updateDemoBarUI(db);
+    return {
+      ok: true,
+      user: u,
+      settings: db.settings,
+      areas: db.areas,
+      entries: visibleEntries,
+      users: db.users,
+      auditLogs: db.auditLogs
+    };
+  }
+
+  if (fnName === 'addArea') {
+    var nm = String(args[1] || '').trim();
+    if (!nm) return { ok: false, error: 'علاقہ کا نام درج کریں۔' };
+    for (var i = 0; i < db.areas.length; i++) {
+      if (db.areas[i].name === nm) return { ok: true, areas: db.areas, added: false };
+    }
+    var newId = 'AREA-' + ('00' + (db.areas.length + 1)).slice(-2) + '-' + Date.now().toString().slice(-3);
+    db.areas.push({ areaId: newId, name: nm, order: db.areas.length + 1 });
+    addAudit('AREA_ADD', '', 'نیا علاقہ شامل: ' + nm, {}, { area: nm });
+    demoSaveDB(db);
+    return { ok: true, areas: db.areas, added: true };
+  }
+
+  if (fnName === 'updateArea') {
+    var areaId = String(args[1] || '').trim();
+    var newName = String(args[2] || '').trim();
+    if (!newName) return { ok: false, error: 'علاقہ کا نیا نام درج کریں۔' };
+    var target = null;
+    for (var i = 0; i < db.areas.length; i++) {
+      if (db.areas[i].areaId === areaId) target = db.areas[i];
+      else if (db.areas[i].name === newName) return { ok: false, error: 'یہ نام پہلے سے کسی دوسرے علاقے کے لیے موجود ہے۔' };
+    }
+    if (!target) return { ok: false, error: 'علاقہ نہیں ملا۔' };
+    var oldName = target.name;
+    if (oldName === newName) return { ok: true, areas: db.areas, updatedEntries: 0 };
+    target.name = newName;
+    var updCnt = 0;
+    for (var j = 0; j < db.entries.length; j++) {
+      if (db.entries[j].area === oldName) {
+        db.entries[j].area = newName;
+        updCnt++;
+      }
+    }
+    addAudit('AREA_EDIT', '', 'علاقہ تبدیل: ' + oldName + ' → ' + newName + ' (' + updCnt + ' انٹریاں اپڈیٹ)', { area: oldName }, { area: newName });
+    demoSaveDB(db);
+    return { ok: true, areas: db.areas, updatedEntries: updCnt };
+  }
+
+  if (fnName === 'deleteArea') {
+    var dAreaId = String(args[1] || '').trim();
+    var idx = -1;
+    for (var i = 0; i < db.areas.length; i++) {
+      if (db.areas[i].areaId === dAreaId) { idx = i; break; }
+    }
+    if (idx === -1) return { ok: false, error: 'علاقہ نہیں ملا۔' };
+    var aName = db.areas[idx].name;
+    var activeCnt = 0;
+    for (var j = 0; j < db.entries.length; j++) {
+      if (db.entries[j].area === aName && db.entries[j].status === 'Active') activeCnt++;
+    }
+    if (activeCnt > 0) {
+      return { ok: false, error: 'اس علاقے میں ' + activeCnt + ' فعال انٹریاں موجود ہیں۔ پہلے ان کا علاقہ تبدیل کریں یا صرف نام ایڈٹ کریں۔' };
+    }
+    db.areas.splice(idx, 1);
+    addAudit('AREA_DELETE', '', 'علاقہ حذف: ' + aName, { area: aName }, { area: aName, active: 'No' });
+    demoSaveDB(db);
+    return { ok: true, areas: db.areas };
+  }
+
+  if (fnName === 'addEntry') {
+    if ((db.userCreatedCount || 0) >= DEMO_MAX_NEW_ENTRIES) {
+      return { ok: false, error: 'ڈیمو میں زیادہ سے زیادہ ' + DEMO_MAX_NEW_ENTRIES + ' نئی انٹریاں ٹیسٹ ہو سکتی ہیں۔ مکمل ورژن کے لیے 8052201059 پر رابطہ کریں یا اوپر سے ری سیٹ کریں۔' };
+    }
+    var p = args[1] || {};
+    var tot = Number(p.totalAmount || 0);
+    var paid = Number(p.paidAmount || 0);
+    if (paid > tot) paid = tot;
+    var bal = Math.max(0, tot - paid);
+    var rNum = db.nextReceiptNum || 1;
+    db.nextReceiptNum = rNum + 1;
+    var rNo = 'R-' + ('0000' + rNum).slice(-4);
+    var dt = p.date || todayISO();
+    var mode = p.paymentMode || 'نقد (Cash)';
+    var entry = {
+      entryId: 'ENT-' + Date.now(),
+      receiptNo: rNo,
+      date: dt,
+      academicYear: db.settings.current_year,
+      area: p.area || '',
+      donorName: p.donorName || '',
+      address: p.address || '',
+      phone: p.phone || '',
+      totalAmount: tot,
+      paidAmount: paid,
+      balanceDue: bal,
+      paymentMode: mode,
+      paymentHistory: paid > 0 ? [{ date: dt, amount: paid, mode: mode }] : [],
+      collectorId: u.userId,
+      collectorName: u.name,
+      notes: p.notes || '',
+      status: 'Active'
+    };
+    db.entries.unshift(entry);
+    db.userCreatedCount = (db.userCreatedCount || 0) + 1;
+    addAudit('CREATE', rNo, 'نئی انٹری: ' + entry.donorName + ' (₹' + paid + ' / ₹' + tot + ')', {}, entry);
+    demoSaveDB(db);
+    updateDemoBarUI(db);
+    return { ok: true, entry: entry };
+  }
+
+  if (fnName === 'collectBalance') {
+    var cp = args[1] || {};
+    var targetE = null;
+    for (var i = 0; i < db.entries.length; i++) {
+      if (db.entries[i].entryId === cp.entryId) { targetE = db.entries[i]; break; }
+    }
+    if (!targetE) return { ok: false, error: 'انٹری نہیں ملی۔' };
+    var addAmt = Number(cp.receivedNow || 0);
+    if (addAmt <= 0 || addAmt > targetE.balanceDue) return { ok: false, error: 'درست بقایا رقم درج کریں۔' };
+    var oldSnap = { donorName: targetE.donorName, paidAmount: targetE.paidAmount, balanceDue: targetE.balanceDue };
+    targetE.paidAmount += addAmt;
+    targetE.balanceDue = Math.max(0, targetE.totalAmount - targetE.paidAmount);
+    targetE.paymentMode = cp.paymentMode || targetE.paymentMode;
+    if (!Array.isArray(targetE.paymentHistory)) targetE.paymentHistory = [];
+    targetE.paymentHistory.push({ date: cp.paymentDate || todayISO(), amount: addAmt, mode: targetE.paymentMode });
+    addAudit('COLLECT', targetE.receiptNo, 'بقایا وصولی ₹' + addAmt + ' (' + targetE.paymentMode + ')', oldSnap, { donorName: targetE.donorName, paidAmount: targetE.paidAmount, balanceDue: targetE.balanceDue });
+    demoSaveDB(db);
+    return { ok: true, entry: targetE };
+  }
+
+  if (fnName === 'updateEntry') {
+    var up = args[1] || {};
+    var te = null;
+    for (var i = 0; i < db.entries.length; i++) {
+      if (db.entries[i].entryId === up.entryId) { te = db.entries[i]; break; }
+    }
+    if (!te) return { ok: false, error: 'انٹری نہیں ملی۔' };
+    var oldS = { donorName: te.donorName, area: te.area, totalAmount: te.totalAmount, paidAmount: te.paidAmount };
+    te.donorName = up.donorName || te.donorName;
+    te.area = up.area || te.area;
+    te.address = up.address !== undefined ? up.address : te.address;
+    te.phone = up.phone !== undefined ? up.phone : te.phone;
+    te.totalAmount = Number(up.totalAmount !== undefined ? up.totalAmount : te.totalAmount);
+    te.paidAmount = Math.min(te.totalAmount, Number(up.paidAmount !== undefined ? up.paidAmount : te.paidAmount));
+    te.balanceDue = Math.max(0, te.totalAmount - te.paidAmount);
+    te.notes = up.notes !== undefined ? up.notes : te.notes;
+    addAudit('EDIT', te.receiptNo, 'ترمیم: ' + te.donorName, oldS, { donorName: te.donorName, area: te.area, totalAmount: te.totalAmount, paidAmount: te.paidAmount });
+    demoSaveDB(db);
+    return { ok: true, entry: te };
+  }
+
+  if (fnName === 'softDeleteEntry') {
+    var did = args[1], rsn = args[2] || '';
+    for (var i = 0; i < db.entries.length; i++) {
+      if (db.entries[i].entryId === did) {
+        db.entries[i].status = 'Deleted';
+        addAudit('SOFT_DELETE', db.entries[i].receiptNo, 'حذف: ' + db.entries[i].donorName + (rsn ? ' (' + rsn + ')' : ''), { status: 'Active' }, { status: 'Deleted' });
+        demoSaveDB(db);
+        return { ok: true };
+      }
+    }
+    return { ok: false, error: 'انٹری نہیں ملی۔' };
+  }
+
+  if (fnName === 'restoreEntry') {
+    var rid = args[1];
+    for (var i = 0; i < db.entries.length; i++) {
+      if (db.entries[i].entryId === rid) {
+        db.entries[i].status = 'Active';
+        addAudit('RESTORE', db.entries[i].receiptNo, 'بحال: ' + db.entries[i].donorName, { status: 'Deleted' }, { status: 'Active' });
+        demoSaveDB(db);
+        return { ok: true };
+      }
+    }
+    return { ok: false, error: 'انٹری نہیں ملی۔' };
+  }
+
+  if (fnName === 'saveUser' || fnName === 'saveSettings') {
+    return { ok: false, error: 'یہ سیٹنگ مکمل ورژن میں دستیاب ہے۔ رابطہ: 8052201059' };
+  }
+
+  return { ok: true };
+}
+function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function showEl(id) { document.getElementById(id).classList.remove('hidden'); }
+function hideEl(id) { document.getElementById(id).classList.add('hidden'); }
+function hideAllScreens() {
+  ['scr-loading','scr-setup','scr-login','scr-home','scr-add','scr-list','scr-dashboard','scr-print','scr-audit','scr-admin'].forEach(hideEl);
+}
+function setBtnBusy(id, busy, label) {
+  var b = document.getElementById(id);
+  if (!b) return;
+  b.disabled = busy;
+  b.textContent = label;
+}
+function openModal(title, html) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = html;
+  showEl('modal-bg');
+}
+function onModalBgClick(ev) { if (ev.target && ev.target.id === 'modal-bg') closeModal(); }
+function closeModal() { hideEl('modal-bg'); }
+function toast(msg, type) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden', 't-ok', 't-err');
+  if (type === 'ok') t.classList.add('t-ok');
+  else if (type === 'err') t.classList.add('t-err');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(function() { t.classList.add('hidden'); }, 3200);
+}
+function fmtNum(n) { return Number(n || 0).toLocaleString('en-IN'); }
+function todayISO() {
+  var d = new Date();
+  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+function esc(s) {
+  return String(s === null || s === undefined ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+</script>
+</body>
+</html>
